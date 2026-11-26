@@ -24,19 +24,19 @@ ASHES is a personal AI survival experiment living inside a collapsing Fly.io Spr
 >
 > this is ashes, built for #hacksgiving with sprites + the ollama and pinecone connectors.
 >
-> [demo link] [repo link]
+> [demo link] https://github.com/0xileri/ashes
 
 (On Bluesky, tag Fly.io's account; on LinkedIn/Reddit, mention @flydotio / Fly.io as each platform allows.)
 
 ## Checklist
 
-- [x] New ASHES repository with code and license (local; **public repo not yet created**)
+- [x] New ASHES repository with code and license: https://github.com/0xileri/ashes (public)
 - [x] Agent runs on a Fly.io Sprite (`ashes-world-*`), not only the laptop
 - [x] Official connectors used from inside the Sprite: Ollama (inference) and Pinecone (memory)
 - [x] Real checkpoint restore verified and documented (docs/evidence)
 - [x] Actual autonomous run with real outcome and sanitized proof (run `0c01993d`)
 - [x] README instructions reproduce the run
-- [ ] Public code URL verified accessible
+- [x] Public code URL verified accessible (anonymous fetch HTTP 200, 26 Nov 2026)
 - [ ] Demo recorded (live run or labelled REPLAY of a real run) and uploaded
 - [ ] Post on X / Bluesky / LinkedIn / Reddit tagging @flydotio
 - [ ] Submit the official form (code link, demo link, description)

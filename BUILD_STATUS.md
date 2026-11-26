@@ -15,7 +15,7 @@ Last updated: 2026-11-26 ~20:55 UTC. Everything listed as PASS was executed; evi
 | 4 External controller | **PASS (live, labelled scripted fixture)** | Run `6026bcda` on the real Sprite, **SCRIPTED INTEGRATION TEST, no model**: life 1 died on the oven trap (T3) → last words frozen in ledger → written to Pinecone `life-0001` and verified → `sprite restore v4` → world verified clean in 6.5 s → life 2 (new process) read the epitaph by exact ID, context audit found 0/1 earlier-life tags → escaped T8 with `software.artifact`. ~20 s end to end. `docs/evidence/runs/6026bcda-….md`. **No autonomous (model-driven) death yet.** |
 | 5 Dashboard | **PASS (real data)** | followed the scripted test and the autonomous runs live; replay labelled; T38 escaping verified in browser |
 | 6 End-to-end autonomous run (T30) | **PASS** | Run `0c01993d` (gpt-oss:120b, think medium): life 1 died at T14 (Exit collapsed, no key) leaving "Take brass key from bedroom before it collapses; use battery and code 4‑1‑7 at exit."; verified restore; life 2 escaped T10. 25 requests. Also run `9978e094` (think low): EXHAUSTED after 5 deaths, 4 verified restores, 48 requests. Run `6894a8d5` interrupted by a controller display bug (UnicodeEncodeError), reconciled read-only (T33 live: Pinecone record matched frozen hash, no write), closed. |
-| 7 Docs + submission | PARTIAL | README (with real results), LICENSE (MIT, default; owner may change), .env.example, docs/demo.md, docs/submission.md drafts. No public repo, demo video, social post or form submission yet. |
+| 7 Docs + submission | PARTIAL | README (with real results), LICENSE (MIT, default; owner may change), .env.example, docs/demo.md, docs/submission.md drafts. Public repo: https://github.com/0xileri/ashes (verified reachable). No demo video, social post or form submission yet. |
 
 ## Owner approvals recorded (2026-11-26)
 - Install Sprite CLI; create one dedicated `ashes-world-*` Sprite; create Pinecone index `ashes-memory` via connector; model budget 100 requests per run; add Ollama credits (owner does billing).
@@ -42,7 +42,7 @@ Mock model actions (`tests/fakes.py`) and `tests/sim_client.py` are test-only; `
 The scenario, fixture, rules and solution were never changed.
 
 ## Known risks / open items
-- Not yet done: public repo, demo recording, social post, submission form (owner actions / approvals).
+- Not yet done: demo recording, social post, submission form (owner actions).
 - P2 paired memory vs no-memory control run not done (needs budget approval).
 - `sprite exec` streams stdout progressively? Not yet observed under a long-running life (affects live dashboard latency, not correctness).
 - Any worker code change requires `provision.py --reinstall` + a new baseline checkpoint (current baseline `v4`).

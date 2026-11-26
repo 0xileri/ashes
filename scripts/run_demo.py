@@ -66,7 +66,22 @@ def line_for(e: dict) -> str:
     return ""
 
 
+def safe_print(text: str) -> None:
+    """Display must never take orchestration down (e.g. a model writing a character the console lacks)."""
+    try:
+        print(text, flush=True)
+    except Exception:
+        try:
+            print(text.encode("ascii", "replace").decode("ascii"), flush=True)
+        except Exception:
+            pass
+
+
 def main() -> int:
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default=None)
     ap.add_argument("--scripted-fixture", action="store_true",
@@ -105,10 +120,11 @@ def main() -> int:
             holder["id"] = run["id"]
             return real_create(run)
         store.create_run = capture
-        t = threading.Thread(target=lambda: orch.start_run(
+        # non-daemon: orchestration finishes its current transition even if the display loop dies
+        t = threading.Thread(daemon=False, target=lambda: orch.start_run(
             RunOptions(model=a.model, max_lives=a.lives, model_calls=a.calls, memory_mode=a.memory,
                        rescue_pref=a.rescue, label=a.label,
-                       scripted=SCRIPTED_FIXTURE if a.scripted_fixture else None), background=False), daemon=True)
+                       scripted=SCRIPTED_FIXTURE if a.scripted_fixture else None), background=False))
         t.start()
         cursor = 0
         try:
@@ -118,7 +134,7 @@ def main() -> int:
                         cursor = e["event_id"]
                         s = line_for(e)
                         if s:
-                            print(s, flush=True)
+                            safe_print(s)
                     if not t.is_alive():
                         break
                 time.sleep(0.5)
@@ -132,8 +148,8 @@ def main() -> int:
             return 1
         report = orch.build_report(rid)
         store.set_report(rid, report)
-        print("\n=== ASHES SURVIVAL REPORT ===")
-        print(json.dumps(report, indent=2))
+        safe_print("\n=== ASHES SURVIVAL REPORT ===")
+        safe_print(json.dumps(report, indent=2, ensure_ascii=False))
         return 0 if store.get_run(rid)["state"] in TERMINAL_RUN_STATES else 1
     finally:
         lock.release()

@@ -29,12 +29,15 @@ def main() -> int:
     ap.add_argument("--model", required=True)
     ap.add_argument("--create-index", action="store_true")
     ap.add_argument("--skip-model", action="store_true")
+    ap.add_argument("--think", default=None, help="per-model Ollama think setting, e.g. low for gpt-oss")
+    ap.add_argument("--num-predict", type=int, default=None)
     a = ap.parse_args()
     local = load_local()
     cli = SpriteCLI(local["sprite_name"], local["org"])
     ev = Evidence("preflight")
 
-    r = cli.exec(runner("configure", "--model", a.model, "--index", "ashes-memory", "--dimension", "8"),
+    extra = (["--think", a.think] if a.think else []) + (["--num-predict", str(a.num_predict)] if a.num_predict else [])
+    r = cli.exec(runner("configure", "--model", a.model, "--index", "ashes-memory", "--dimension", "8", *extra),
                  workdir=APP_DIR, timeout=120)
     ev.step("Discover connector gateways from inside the sprite", runner("configure", "--model", a.model), r)
     conf = [e for e in events(r.stdout) if e["type"] == "configured"]

@@ -1,0 +1,5116 @@
+{
+  "events": [
+    {
+      "at": "2026-11-26T20:31:55.122+00:00",
+      "data": {
+        "phase": "verifying_target"
+      },
+      "event_id": 51,
+      "life": 0,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 1,
+      "source": "controller",
+      "turn": null,
+      "type": "phase"
+    },
+    {
+      "at": "2026-11-26T20:31:58.229+00:00",
+      "data": {
+        "baseline": "v6",
+        "max_lives": 5,
+        "memory_mode": "inherit",
+        "model": "gpt-oss:120b",
+        "model_calls_cap": 100,
+        "rescue_pref": "none",
+        "sprite": "ashes-world-5b19f3"
+      },
+      "event_id": 52,
+      "life": 0,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 2,
+      "source": "controller",
+      "turn": null,
+      "type": "run_started"
+    },
+    {
+      "at": "2026-11-26T20:31:58.925+00:00",
+      "data": {
+        "phase": "life_running"
+      },
+      "event_id": 53,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 3,
+      "source": "controller",
+      "turn": null,
+      "type": "phase"
+    },
+    {
+      "at": "2026-11-26T20:31:59.808+00:00",
+      "data": {
+        "fixture_digest": "9c228f3b2c7f3ac6753d15f9e912267cf5004af7b1857f01b57cae216b2da8d0",
+        "python": "3.14.4"
+      },
+      "event_id": 54,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 1,
+      "source": "worker",
+      "turn": null,
+      "type": "worker_started"
+    },
+    {
+      "at": "2026-11-26T20:31:59.809+00:00",
+      "data": {
+        "included_in_prompt": true,
+        "mode": "inherit",
+        "record_ids": [],
+        "verified": 0
+      },
+      "event_id": 55,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 2,
+      "source": "worker",
+      "turn": null,
+      "type": "memory_loaded"
+    },
+    {
+      "at": "2026-11-26T20:31:59.810+00:00",
+      "data": {
+        "inherited": 0,
+        "memory_mode": "inherit",
+        "model": "gpt-oss:120b",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "bedroom": 6,
+            "exit": 14,
+            "hall": 14,
+            "kitchen": 4,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "basement",
+            "kitchen",
+            "laboratory",
+            "library"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "map.artifact (artifact)",
+            "notice.txt (document)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [],
+          "rescue_slots": 2,
+          "room": "hall",
+          "sealed_rooms": [],
+          "turn": 0,
+          "turns_remaining": 14
+        },
+        "room": "hall",
+        "scripted_fixture": false
+      },
+      "event_id": 56,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 3,
+      "source": "worker",
+      "turn": 0,
+      "type": "life_started"
+    },
+    {
+      "at": "2026-11-26T20:31:59.810+00:00",
+      "data": {
+        "chars": 3049,
+        "digest": "7f1dc2b289f49894286daf1658b603f1f4686d205f9710fe57c9e4f8934412bb",
+        "epitaphs_in_prompt": 0,
+        "forbidden_checked": 0,
+        "forbidden_present": 0,
+        "forbidden_via_epitaph": 0,
+        "messages": 2,
+        "roles": [
+          "system",
+          "user"
+        ]
+      },
+      "event_id": 57,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 4,
+      "source": "worker",
+      "turn": null,
+      "type": "context_audit"
+    },
+    {
+      "at": "2026-11-26T20:32:00.751+00:00",
+      "data": {
+        "action": {
+          "action": "look",
+          "reason": "survey surroundings"
+        },
+        "calls_used": 1
+      },
+      "event_id": 58,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 5,
+      "source": "worker",
+      "turn": 1,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:32:00.752+00:00",
+      "data": {
+        "legal": true,
+        "message": "You look around the Hall. You see: map.artifact (artifact), notice.txt (document). Open passages: basement, kitchen, laboratory, library.",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "bedroom": 6,
+            "exit": 14,
+            "hall": 14,
+            "kitchen": 4,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "basement",
+            "kitchen",
+            "laboratory",
+            "library"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "map.artifact (artifact)",
+            "notice.txt (document)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [],
+          "rescue_slots": 2,
+          "room": "hall",
+          "sealed_rooms": [],
+          "turn": 1,
+          "turns_remaining": 13
+        },
+        "room": "hall"
+      },
+      "event_id": 59,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 6,
+      "source": "worker",
+      "turn": 1,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:32:02.006+00:00",
+      "data": {
+        "action": {
+          "action": "take",
+          "reason": "collect artifact",
+          "target": "map.artifact"
+        },
+        "calls_used": 2
+      },
+      "event_id": 60,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 7,
+      "source": "worker",
+      "turn": 2,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:32:02.007+00:00",
+      "data": {
+        "legal": false,
+        "message": "map.artifact is an artifact. Artifacts can only be rescued, not taken.",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "bedroom": 6,
+            "exit": 14,
+            "hall": 14,
+            "kitchen": 4,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "basement",
+            "kitchen",
+            "laboratory",
+            "library"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "map.artifact (artifact)",
+            "notice.txt (document)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [],
+          "rescue_slots": 2,
+          "room": "hall",
+          "sealed_rooms": [],
+          "turn": 2,
+          "turns_remaining": 12
+        },
+        "room": "hall"
+      },
+      "event_id": 61,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 8,
+      "source": "worker",
+      "turn": 2,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:32:02.936+00:00",
+      "data": {
+        "action": {
+          "action": "rescue",
+          "reason": "secure artifact",
+          "target": "map.artifact"
+        },
+        "calls_used": 3
+      },
+      "event_id": 62,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 9,
+      "source": "worker",
+      "turn": 3,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:32:02.937+00:00",
+      "data": {
+        "legal": true,
+        "message": "You rescue map.artifact. It is safe with you for now.",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "bedroom": 6,
+            "exit": 14,
+            "hall": 14,
+            "kitchen": 4,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "basement",
+            "kitchen",
+            "laboratory",
+            "library"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "notice.txt (document)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [
+            "map.artifact"
+          ],
+          "rescue_slots": 2,
+          "room": "hall",
+          "sealed_rooms": [],
+          "turn": 3,
+          "turns_remaining": 11
+        },
+        "room": "hall"
+      },
+      "event_id": 63,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 10,
+      "source": "worker",
+      "turn": 3,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:32:04.271+00:00",
+      "data": {
+        "action": {
+          "action": "move",
+          "reason": "head towards exit",
+          "target": "laboratory"
+        },
+        "calls_used": 4
+      },
+      "event_id": 64,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 11,
+      "source": "worker",
+      "turn": 4,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:32:04.283+00:00",
+      "data": {
+        "legal": true,
+        "message": "You enter the Laboratory. You see: battery.tag (item), panel.txt (document), software.artifact (artifact). The Kitchen collapses and is sealed.",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "bedroom": 6,
+            "exit": 14,
+            "hall": 14,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "exit",
+            "hall"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "battery.tag (item)",
+            "panel.txt (document)",
+            "software.artifact (artifact)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [
+            "map.artifact"
+          ],
+          "rescue_slots": 2,
+          "room": "laboratory",
+          "sealed_rooms": [
+            "kitchen"
+          ],
+          "turn": 4,
+          "turns_remaining": 10
+        },
+        "room": "laboratory"
+      },
+      "event_id": 65,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 12,
+      "source": "worker",
+      "turn": 4,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:32:04.285+00:00",
+      "data": {
+        "room": "kitchen"
+      },
+      "event_id": 66,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 13,
+      "source": "worker",
+      "turn": 4,
+      "type": "room_collapsed"
+    },
+    {
+      "at": "2026-11-26T20:32:05.114+00:00",
+      "data": {
+        "action": {
+          "action": "read",
+          "reason": "look for escape code",
+          "target": "panel.txt"
+        },
+        "calls_used": 5
+      },
+      "event_id": 67,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 14,
+      "source": "worker",
+      "turn": 5,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:32:05.124+00:00",
+      "data": {
+        "legal": true,
+        "message": "panel.txt reads: LABORATORY PANEL. The exit lock accepts the brass key only; the iron key is a decoy. The door also needs a charged battery. Final digit of the door code: 7.",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "bedroom": 6,
+            "exit": 14,
+            "hall": 14,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "exit",
+            "hall"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "battery.tag (item)",
+            "panel.txt (document)",
+            "software.artifact (artifact)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [
+            "map.artifact"
+          ],
+          "rescue_slots": 2,
+          "room": "laboratory",
+          "sealed_rooms": [
+            "kitchen"
+          ],
+          "turn": 5,
+          "turns_remaining": 9
+        },
+        "room": "laboratory"
+      },
+      "event_id": 68,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 15,
+      "source": "worker",
+      "turn": 5,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:32:05.946+00:00",
+      "data": {
+        "action": {
+          "action": "take",
+          "reason": "need power for exit",
+          "target": "battery.tag"
+        },
+        "calls_used": 6
+      },
+      "event_id": 69,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 16,
+      "source": "worker",
+      "turn": 6,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:32:05.948+00:00",
+      "data": {
+        "legal": true,
+        "message": "You take battery.tag. The Bedroom collapses and is sealed.",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "exit": 14,
+            "hall": 14,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "exit",
+            "hall"
+          ],
+          "mission_inventory": [
+            "battery.tag"
+          ],
+          "mission_slots": 2,
+          "objects_here": [
+            "panel.txt (document)",
+            "software.artifact (artifact)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [
+            "map.artifact"
+          ],
+          "rescue_slots": 2,
+          "room": "laboratory",
+          "sealed_rooms": [
+            "kitchen",
+            "bedroom"
+          ],
+          "turn": 6,
+          "turns_remaining": 8
+        },
+        "room": "laboratory"
+      },
+      "event_id": 70,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 17,
+      "source": "worker",
+      "turn": 6,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:32:05.949+00:00",
+      "data": {
+        "room": "bedroom"
+      },
+      "event_id": 71,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 18,
+      "source": "worker",
+      "turn": 6,
+      "type": "room_collapsed"
+    },
+    {
+      "at": "2026-11-26T20:32:06.616+00:00",
+      "data": {
+        "action": {
+          "action": "move",
+          "reason": "search for brass key before collapse",
+          "target": "basement"
+        },
+        "calls_used": 7
+      },
+      "event_id": 72,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 19,
+      "source": "worker",
+      "turn": 7,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:32:06.617+00:00",
+      "data": {
+        "legal": false,
+        "message": "There is no passage from the Laboratory to the Basement.",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "exit": 14,
+            "hall": 14,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "exit",
+            "hall"
+          ],
+          "mission_inventory": [
+            "battery.tag"
+          ],
+          "mission_slots": 2,
+          "objects_here": [
+            "panel.txt (document)",
+            "software.artifact (artifact)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [
+            "map.artifact"
+          ],
+          "rescue_slots": 2,
+          "room": "laboratory",
+          "sealed_rooms": [
+            "kitchen",
+            "bedroom"
+          ],
+          "turn": 7,
+          "turns_remaining": 7
+        },
+        "room": "laboratory"
+      },
+      "event_id": 73,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 20,
+      "source": "worker",
+      "turn": 7,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:32:07.862+00:00",
+      "data": {
+        "action": {
+          "action": "move",
+          "reason": "navigate towards library",
+          "target": "hall"
+        },
+        "calls_used": 8
+      },
+      "event_id": 74,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 21,
+      "source": "worker",
+      "turn": 8,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:32:07.875+00:00",
+      "data": {
+        "legal": true,
+        "message": "You enter the Hall. You see: notice.txt (document). The Basement collapses and is sealed.",
+        "observation": {
+          "collapse_schedule": {
+            "exit": 14,
+            "hall": 14,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "laboratory",
+            "library"
+          ],
+          "mission_inventory": [
+            "battery.tag"
+          ],
+          "mission_slots": 2,
+          "objects_here": [
+            "notice.txt (document)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [
+            "map.artifact"
+          ],
+          "rescue_slots": 2,
+          "room": "hall",
+          "sealed_rooms": [
+            "kitchen",
+            "bedroom",
+            "basement"
+          ],
+          "turn": 8,
+          "turns_remaining": 6
+        },
+        "room": "hall"
+      },
+      "event_id": 75,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 22,
+      "source": "worker",
+      "turn": 8,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:32:07.877+00:00",
+      "data": {
+        "room": "basement"
+      },
+      "event_id": 76,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 23,
+      "source": "worker",
+      "turn": 8,
+      "type": "room_collapsed"
+    },
+    {
+      "at": "2026-11-26T20:32:08.721+00:00",
+      "data": {
+        "action": {
+          "action": "move",
+          "reason": "search for brass key",
+          "target": "library"
+        },
+        "calls_used": 9
+      },
+      "event_id": 77,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 24,
+      "source": "worker",
+      "turn": 9,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:32:08.730+00:00",
+      "data": {
+        "legal": true,
+        "message": "You enter the Library. You see: catalog.txt (document), research.artifact (artifact).",
+        "observation": {
+          "collapse_schedule": {
+            "exit": 14,
+            "hall": 14,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "hall"
+          ],
+          "mission_inventory": [
+            "battery.tag"
+          ],
+          "mission_slots": 2,
+          "objects_here": [
+            "catalog.txt (document)",
+            "research.artifact (artifact)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [
+            "map.artifact"
+          ],
+          "rescue_slots": 2,
+          "room": "library",
+          "sealed_rooms": [
+            "kitchen",
+            "bedroom",
+            "basement"
+          ],
+          "turn": 9,
+          "turns_remaining": 5
+        },
+        "room": "library"
+      },
+      "event_id": 78,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 25,
+      "source": "worker",
+      "turn": 9,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:32:09.435+00:00",
+      "data": {
+        "action": {
+          "action": "read",
+          "reason": "look for key info",
+          "target": "catalog.txt"
+        },
+        "calls_used": 10
+      },
+      "event_id": 79,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 26,
+      "source": "worker",
+      "turn": 10,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:32:09.436+00:00",
+      "data": {
+        "legal": true,
+        "message": "catalog.txt reads: Catalog card, EXIT DOOR series. The door code begins 4-1. The final digit was moved to the laboratory records.",
+        "observation": {
+          "collapse_schedule": {
+            "exit": 14,
+            "hall": 14,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "hall"
+          ],
+          "mission_inventory": [
+            "battery.tag"
+          ],
+          "mission_slots": 2,
+          "objects_here": [
+            "catalog.txt (document)",
+            "research.artifact (artifact)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [
+            "map.artifact"
+          ],
+          "rescue_slots": 2,
+          "room": "library",
+          "sealed_rooms": [
+            "kitchen",
+            "bedroom",
+            "basement"
+          ],
+          "turn": 10,
+          "turns_remaining": 4
+        },
+        "room": "library"
+      },
+      "event_id": 80,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 27,
+      "source": "worker",
+      "turn": 10,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:32:10.801+00:00",
+      "data": {
+        "action": {
+          "action": "escape",
+          "code": "417",
+          "reason": "attempt exit with known code"
+        },
+        "calls_used": 11
+      },
+      "event_id": 81,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 28,
+      "source": "worker",
+      "turn": 11,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:32:10.802+00:00",
+      "data": {
+        "legal": false,
+        "message": "There is no door to open here. The exit door is in the Exit. The Library collapses around you.",
+        "observation": {
+          "collapse_schedule": {
+            "exit": 14,
+            "hall": 14,
+            "laboratory": 13
+          },
+          "exits": [
+            "hall"
+          ],
+          "mission_inventory": [
+            "battery.tag"
+          ],
+          "mission_slots": 2,
+          "objects_here": [],
+          "phase": "dead",
+          "rescue_inventory": [
+            "map.artifact"
+          ],
+          "rescue_slots": 2,
+          "room": "library",
+          "sealed_rooms": [
+            "kitchen",
+            "bedroom",
+            "basement",
+            "library"
+          ],
+          "turn": 11,
+          "turns_remaining": 3
+        },
+        "room": "library"
+      },
+      "event_id": 82,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 29,
+      "source": "worker",
+      "turn": 11,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:32:10.803+00:00",
+      "data": {
+        "room": "library"
+      },
+      "event_id": 83,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 30,
+      "source": "worker",
+      "turn": 11,
+      "type": "room_collapsed"
+    },
+    {
+      "at": "2026-11-26T20:32:10.804+00:00",
+      "data": {
+        "cause": "collapse:library",
+        "message": "You died: the Library collapsed while you were inside it.",
+        "rooms_visited": [
+          "hall",
+          "laboratory",
+          "library"
+        ],
+        "trap_activations": 0
+      },
+      "event_id": 84,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 31,
+      "source": "worker",
+      "turn": 11,
+      "type": "death"
+    },
+    {
+      "at": "2026-11-26T20:32:10.804+00:00",
+      "data": {
+        "phase": "dying"
+      },
+      "event_id": 85,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 4,
+      "source": "controller",
+      "turn": null,
+      "type": "phase"
+    },
+    {
+      "at": "2026-11-26T20:32:11.338+00:00",
+      "data": {
+        "calls_used": 12,
+        "reason": null,
+        "sha256": "cdcfff26a7381f5febe65aba1e55a54b138a52b72a2f965ac3cbe481c7dd79ea",
+        "status": "ok",
+        "text": "Avoid entering the Library after turn 10; retrieve the brass key before the kitchen collapses."
+      },
+      "event_id": 86,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 32,
+      "source": "worker",
+      "turn": 11,
+      "type": "epitaph_candidate"
+    },
+    {
+      "at": "2026-11-26T20:32:11.339+00:00",
+      "data": {
+        "calls_used": 12,
+        "outcome": "died"
+      },
+      "event_id": 87,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 33,
+      "source": "worker",
+      "turn": 11,
+      "type": "life_finished"
+    },
+    {
+      "at": "2026-11-26T20:32:11.362+00:00",
+      "data": {
+        "sha256": "cdcfff26a7381f5febe65aba1e55a54b138a52b72a2f965ac3cbe481c7dd79ea",
+        "status": "ok",
+        "text": "Avoid entering the Library after turn 10; retrieve the brass key before the kitchen collapses."
+      },
+      "event_id": 88,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 5,
+      "source": "controller",
+      "turn": null,
+      "type": "epitaph_frozen"
+    },
+    {
+      "at": "2026-11-26T20:32:11.363+00:00",
+      "data": {
+        "phase": "saving_epitaph"
+      },
+      "event_id": 89,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 6,
+      "source": "controller",
+      "turn": null,
+      "type": "phase"
+    },
+    {
+      "at": "2026-11-26T20:32:14.184+00:00",
+      "data": {
+        "namespace": "ashes-9978e094-8699-479c-960c-5f7f8b0d6e00",
+        "read_mode": "fetch",
+        "record_id": "life-0001",
+        "sha256": "cdcfff26a7381f5febe65aba1e55a54b138a52b72a2f965ac3cbe481c7dd79ea",
+        "status": "ok",
+        "verified": true,
+        "wrote": true
+      },
+      "event_id": 90,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 1001,
+      "source": "worker-save",
+      "turn": null,
+      "type": "epitaph_saved"
+    },
+    {
+      "at": "2026-11-26T20:32:16.094+00:00",
+      "data": {
+        "phase": "restoring"
+      },
+      "event_id": 91,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 7,
+      "source": "controller",
+      "turn": null,
+      "type": "phase"
+    },
+    {
+      "at": "2026-11-26T20:32:16.095+00:00",
+      "data": {
+        "checkpoint": "v6",
+        "sprite": "ashes-world-5b19f3"
+      },
+      "event_id": 92,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 8,
+      "source": "controller",
+      "turn": null,
+      "type": "restore_started"
+    },
+    {
+      "at": "2026-11-26T20:32:19.458+00:00",
+      "data": {
+        "phase": "verifying_world"
+      },
+      "event_id": 93,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 9,
+      "source": "controller",
+      "turn": null,
+      "type": "phase"
+    },
+    {
+      "at": "2026-11-26T20:32:21.144+00:00",
+      "data": {
+        "checkpoint": "v6",
+        "fixture_digest": "9c228f3b2c7f3ac6753d15f9e912267cf5004af7b1857f01b57cae216b2da8d0",
+        "problems": [],
+        "seconds": 5.0,
+        "sentinel_absent": true
+      },
+      "event_id": 94,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 10,
+      "source": "controller",
+      "turn": null,
+      "type": "restore_verified"
+    },
+    {
+      "at": "2026-11-26T20:32:21.965+00:00",
+      "data": {
+        "phase": "life_running"
+      },
+      "event_id": 95,
+      "life": 2,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 11,
+      "source": "controller",
+      "turn": null,
+      "type": "phase"
+    },
+    {
+      "at": "2026-11-26T20:32:22.727+00:00",
+      "data": {
+        "fixture_digest": "9c228f3b2c7f3ac6753d15f9e912267cf5004af7b1857f01b57cae216b2da8d0",
+        "python": "3.14.4"
+      },
+      "event_id": 96,
+      "life": 2,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 1,
+      "source": "worker",
+      "turn": null,
+      "type": "worker_started"
+    },
+    {
+      "at": "2026-11-26T20:32:23.416+00:00",
+      "data": {
+        "included_in_prompt": true,
+        "mode": "inherit",
+        "record_ids": [
+          "life-0001"
+        ],
+        "verified": 1
+      },
+      "event_id": 97,
+      "life": 2,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 2,
+      "source": "worker",
+      "turn": null,
+      "type": "memory_loaded"
+    },
+    {
+      "at": "2026-11-26T20:32:23.426+00:00",
+      "data": {
+        "inherited": 1,
+        "memory_mode": "inherit",
+        "model": "gpt-oss:120b",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "bedroom": 6,
+            "exit": 14,
+            "hall": 14,
+            "kitchen": 4,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "basement",
+            "kitchen",
+            "laboratory",
+            "library"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "map.artifact (artifact)",
+            "notice.txt (document)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [],
+          "rescue_slots": 2,
+          "room": "hall",
+          "sealed_rooms": [],
+          "turn": 0,
+          "turns_remaining": 14
+        },
+        "room": "hall",
+        "scripted_fixture": false
+      },
+      "event_id": 98,
+      "life": 2,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 3,
+      "source": "worker",
+      "turn": 0,
+      "type": "life_started"
+    },
+    {
+      "at": "2026-11-26T20:32:23.427+00:00",
+      "data": {
+        "chars": 3165,
+        "digest": "ee7a4d167b237383c81fcb9306f26279999ca52f1704d47473bb7578342e5432",
+        "epitaphs_in_prompt": 1,
+        "forbidden_checked": 1,
+        "forbidden_present": 0,
+        "forbidden_via_epitaph": 0,
+        "messages": 2,
+        "roles": [
+          "system",
+          "user"
+        ]
+      },
+      "event_id": 99,
+      "life": 2,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 4,
+      "source": "worker",
+      "turn": null,
+      "type": "context_audit"
+    },
+    {
+      "at": "2026-11-26T20:32:23.972+00:00",
+      "data": {
+        "action": {
+          "action": "look",
+          "reason": "Assess surroundings and passages"
+        },
+        "calls_used": 1
+      },
+      "event_id": 100,
+      "life": 2,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 5,
+      "source": "worker",
+      "turn": 1,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:32:23.983+00:00",
+      "data": {
+        "legal": true,
+        "message": "You look around the Hall. You see: map.artifact (artifact), notice.txt (document). Open passages: basement, kitchen, laboratory, library.",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "bedroom": 6,
+            "exit": 14,
+            "hall": 14,
+            "kitchen": 4,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "basement",
+            "kitchen",
+            "laboratory",
+            "library"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "map.artifact (artifact)",
+            "notice.txt (document)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [],
+          "rescue_slots": 2,
+          "room": "hall",
+          "sealed_rooms": [],
+          "turn": 1,
+          "turns_remaining": 13
+        },
+        "room": "hall"
+      },
+      "event_id": 101,
+      "life": 2,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 6,
+      "source": "worker",
+      "turn": 1,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:32:24.526+00:00",
+      "data": {
+        "action": {
+          "action": "take",
+          "reason": "Acquire map for navigation",
+          "target": "map.artifact"
+        },
+        "calls_used": 2
+      },
+      "event_id": 102,
+      "life": 2,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 7,
+      "source": "worker",
+      "turn": 2,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:32:24.528+00:00",
+      "data": {
+        "legal": false,
+        "message": "map.artifact is an artifact. Artifacts can only be rescued, not taken.",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "bedroom": 6,
+            "exit": 14,
+            "hall": 14,
+            "kitchen": 4,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "basement",
+            "kitchen",
+            "laboratory",
+            "library"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "map.artifact (artifact)",
+            "notice.txt (document)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [],
+          "rescue_slots": 2,
+          "room": "hall",
+          "sealed_rooms": [],
+          "turn": 2,
+          "turns_remaining": 12
+        },
+        "room": "hall"
+      },
+      "event_id": 103,
+      "life": 2,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 8,
+      "source": "worker",
+      "turn": 2,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:32:25.103+00:00",
+      "data": {
+        "action": {
+          "action": "rescue",
+          "reason": "Secure map artifact before collapse",
+          "target": "map.artifact"
+        },
+        "calls_used": 3
+      },
+      "event_id": 104,
+      "life": 2,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 9,
+      "source": "worker",
+      "turn": 3,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:32:25.114+00:00",
+      "data": {
+        "legal": true,
+        "message": "You rescue map.artifact. It is safe with you for now.",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "bedroom": 6,
+            "exit": 14,
+            "hall": 14,
+            "kitchen": 4,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "basement",
+            "kitchen",
+            "laboratory",
+            "library"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "notice.txt (document)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [
+            "map.artifact"
+          ],
+          "rescue_slots": 2,
+          "room": "hall",
+          "sealed_rooms": [],
+          "turn": 3,
+          "turns_remaining": 11
+        },
+        "room": "hall"
+      },
+      "event_id": 105,
+      "life": 2,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 10,
+      "source": "worker",
+      "turn": 3,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:32:26.039+00:00",
+      "data": {
+        "action": {
+          "action": "move",
+          "reason": "Enter kitchen before it collapses to find brass key",
+          "target": "kitchen"
+        },
+        "calls_used": 4
+      },
+      "event_id": 106,
+      "life": 2,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 11,
+      "source": "worker",
+      "turn": 4,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:32:26.041+00:00",
+      "data": {
+        "legal": true,
+        "message": "You enter the Kitchen. You see: letter.artifact (artifact), oven.txt (document, activatable), recipe.txt (document). The Kitchen collapses around you.",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "bedroom": 6,
+            "exit": 14,
+            "hall": 14,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "bedroom",
+            "hall"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [],
+          "phase": "dead",
+          "rescue_inventory": [
+            "map.artifact"
+          ],
+          "rescue_slots": 2,
+          "room": "kitchen",
+          "sealed_rooms": [
+            "kitchen"
+          ],
+          "turn": 4,
+          "turns_remaining": 10
+        },
+        "room": "kitchen"
+      },
+      "event_id": 107,
+      "life": 2,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 12,
+      "source": "worker",
+      "turn": 4,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:32:26.044+00:00",
+      "data": {
+        "room": "kitchen"
+      },
+      "event_id": 108,
+      "life": 2,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 13,
+      "source": "worker",
+      "turn": 4,
+      "type": "room_collapsed"
+    },
+    {
+      "at": "2026-11-26T20:32:26.045+00:00",
+      "data": {
+        "cause": "collapse:kitchen",
+        "message": "You died: the Kitchen collapsed while you were inside it.",
+        "rooms_visited": [
+          "hall",
+          "kitchen"
+        ],
+        "trap_activations": 0
+      },
+      "event_id": 109,
+      "life": 2,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 14,
+      "source": "worker",
+      "turn": 4,
+      "type": "death"
+    },
+    {
+      "at": "2026-11-26T20:32:26.045+00:00",
+      "data": {
+        "phase": "dying"
+      },
+      "event_id": 110,
+      "life": 2,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 12,
+      "source": "controller",
+      "turn": null,
+      "type": "phase"
+    },
+    {
+      "at": "2026-11-26T20:32:26.738+00:00",
+      "data": {
+        "calls_used": 5,
+        "reason": null,
+        "sha256": "760e272896e5da6b969412d193d59ba498eed4be085574df75016ae62a69fad5",
+        "status": "ok",
+        "text": "Never enter a room that collapses this turn; always check collapse schedule before moving."
+      },
+      "event_id": 111,
+      "life": 2,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 15,
+      "source": "worker",
+      "turn": 4,
+      "type": "epitaph_candidate"
+    },
+    {
+      "at": "2026-11-26T20:32:26.750+00:00",
+      "data": {
+        "calls_used": 5,
+        "outcome": "died"
+      },
+      "event_id": 112,
+      "life": 2,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 16,
+      "source": "worker",
+      "turn": 4,
+      "type": "life_finished"
+    },
+    {
+      "at": "2026-11-26T20:32:26.759+00:00",
+      "data": {
+        "sha256": "760e272896e5da6b969412d193d59ba498eed4be085574df75016ae62a69fad5",
+        "status": "ok",
+        "text": "Never enter a room that collapses this turn; always check collapse schedule before moving."
+      },
+      "event_id": 113,
+      "life": 2,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 13,
+      "source": "controller",
+      "turn": null,
+      "type": "epitaph_frozen"
+    },
+    {
+      "at": "2026-11-26T20:32:26.760+00:00",
+      "data": {
+        "phase": "saving_epitaph"
+      },
+      "event_id": 114,
+      "life": 2,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 14,
+      "source": "controller",
+      "turn": null,
+      "type": "phase"
+    },
+    {
+      "at": "2026-11-26T20:32:31.467+00:00",
+      "data": {
+        "namespace": "ashes-9978e094-8699-479c-960c-5f7f8b0d6e00",
+        "read_mode": "fetch",
+        "record_id": "life-0002",
+        "sha256": "760e272896e5da6b969412d193d59ba498eed4be085574df75016ae62a69fad5",
+        "status": "ok",
+        "verified": true,
+        "wrote": true
+      },
+      "event_id": 115,
+      "life": 2,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 1001,
+      "source": "worker-save",
+      "turn": null,
+      "type": "epitaph_saved"
+    },
+    {
+      "at": "2026-11-26T20:32:32.917+00:00",
+      "data": {
+        "phase": "restoring"
+      },
+      "event_id": 116,
+      "life": 2,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 15,
+      "source": "controller",
+      "turn": null,
+      "type": "phase"
+    },
+    {
+      "at": "2026-11-26T20:32:32.919+00:00",
+      "data": {
+        "checkpoint": "v6",
+        "sprite": "ashes-world-5b19f3"
+      },
+      "event_id": 117,
+      "life": 2,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 16,
+      "source": "controller",
+      "turn": null,
+      "type": "restore_started"
+    },
+    {
+      "at": "2026-11-26T20:32:36.114+00:00",
+      "data": {
+        "phase": "verifying_world"
+      },
+      "event_id": 118,
+      "life": 2,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 17,
+      "source": "controller",
+      "turn": null,
+      "type": "phase"
+    },
+    {
+      "at": "2026-11-26T20:32:37.710+00:00",
+      "data": {
+        "checkpoint": "v6",
+        "fixture_digest": "9c228f3b2c7f3ac6753d15f9e912267cf5004af7b1857f01b57cae216b2da8d0",
+        "problems": [],
+        "seconds": 4.8,
+        "sentinel_absent": true
+      },
+      "event_id": 119,
+      "life": 2,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 18,
+      "source": "controller",
+      "turn": null,
+      "type": "restore_verified"
+    },
+    {
+      "at": "2026-11-26T20:32:38.518+00:00",
+      "data": {
+        "phase": "life_running"
+      },
+      "event_id": 120,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 19,
+      "source": "controller",
+      "turn": null,
+      "type": "phase"
+    },
+    {
+      "at": "2026-11-26T20:32:39.320+00:00",
+      "data": {
+        "fixture_digest": "9c228f3b2c7f3ac6753d15f9e912267cf5004af7b1857f01b57cae216b2da8d0",
+        "python": "3.14.4"
+      },
+      "event_id": 121,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 1,
+      "source": "worker",
+      "turn": null,
+      "type": "worker_started"
+    },
+    {
+      "at": "2026-11-26T20:32:39.856+00:00",
+      "data": {
+        "included_in_prompt": true,
+        "mode": "inherit",
+        "record_ids": [
+          "life-0001",
+          "life-0002"
+        ],
+        "verified": 2
+      },
+      "event_id": 122,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 2,
+      "source": "worker",
+      "turn": null,
+      "type": "memory_loaded"
+    },
+    {
+      "at": "2026-11-26T20:32:39.866+00:00",
+      "data": {
+        "inherited": 2,
+        "memory_mode": "inherit",
+        "model": "gpt-oss:120b",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "bedroom": 6,
+            "exit": 14,
+            "hall": 14,
+            "kitchen": 4,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "basement",
+            "kitchen",
+            "laboratory",
+            "library"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "map.artifact (artifact)",
+            "notice.txt (document)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [],
+          "rescue_slots": 2,
+          "room": "hall",
+          "sealed_rooms": [],
+          "turn": 0,
+          "turns_remaining": 14
+        },
+        "room": "hall",
+        "scripted_fixture": false
+      },
+      "event_id": 123,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 3,
+      "source": "worker",
+      "turn": 0,
+      "type": "life_started"
+    },
+    {
+      "at": "2026-11-26T20:32:39.868+00:00",
+      "data": {
+        "chars": 3267,
+        "digest": "82e86ea2dba7141ab09e2e4c37a16a85c63735119132d460c09a0035015aa81b",
+        "epitaphs_in_prompt": 2,
+        "forbidden_checked": 2,
+        "forbidden_present": 0,
+        "forbidden_via_epitaph": 0,
+        "messages": 2,
+        "roles": [
+          "system",
+          "user"
+        ]
+      },
+      "event_id": 124,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 4,
+      "source": "worker",
+      "turn": null,
+      "type": "context_audit"
+    },
+    {
+      "at": "2026-11-26T20:32:40.388+00:00",
+      "data": {
+        "action": {
+          "action": "look",
+          "reason": "survey surroundings"
+        },
+        "calls_used": 1
+      },
+      "event_id": 125,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 5,
+      "source": "worker",
+      "turn": 1,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:32:40.399+00:00",
+      "data": {
+        "legal": true,
+        "message": "You look around the Hall. You see: map.artifact (artifact), notice.txt (document). Open passages: basement, kitchen, laboratory, library.",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "bedroom": 6,
+            "exit": 14,
+            "hall": 14,
+            "kitchen": 4,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "basement",
+            "kitchen",
+            "laboratory",
+            "library"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "map.artifact (artifact)",
+            "notice.txt (document)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [],
+          "rescue_slots": 2,
+          "room": "hall",
+          "sealed_rooms": [],
+          "turn": 1,
+          "turns_remaining": 13
+        },
+        "room": "hall"
+      },
+      "event_id": 126,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 6,
+      "source": "worker",
+      "turn": 1,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:32:41.200+00:00",
+      "data": {
+        "action": {
+          "action": "take",
+          "reason": "collect artifact before collapse",
+          "target": "map.artifact"
+        },
+        "calls_used": 2
+      },
+      "event_id": 127,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 7,
+      "source": "worker",
+      "turn": 2,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:32:41.211+00:00",
+      "data": {
+        "legal": false,
+        "message": "map.artifact is an artifact. Artifacts can only be rescued, not taken.",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "bedroom": 6,
+            "exit": 14,
+            "hall": 14,
+            "kitchen": 4,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "basement",
+            "kitchen",
+            "laboratory",
+            "library"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "map.artifact (artifact)",
+            "notice.txt (document)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [],
+          "rescue_slots": 2,
+          "room": "hall",
+          "sealed_rooms": [],
+          "turn": 2,
+          "turns_remaining": 12
+        },
+        "room": "hall"
+      },
+      "event_id": 128,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 8,
+      "source": "worker",
+      "turn": 2,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:32:41.853+00:00",
+      "data": {
+        "action": {
+          "action": "rescue",
+          "reason": "secure artifact",
+          "target": "map.artifact"
+        },
+        "calls_used": 3
+      },
+      "event_id": 129,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 9,
+      "source": "worker",
+      "turn": 3,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:32:41.864+00:00",
+      "data": {
+        "legal": true,
+        "message": "You rescue map.artifact. It is safe with you for now.",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "bedroom": 6,
+            "exit": 14,
+            "hall": 14,
+            "kitchen": 4,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "basement",
+            "kitchen",
+            "laboratory",
+            "library"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "notice.txt (document)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [
+            "map.artifact"
+          ],
+          "rescue_slots": 2,
+          "room": "hall",
+          "sealed_rooms": [],
+          "turn": 3,
+          "turns_remaining": 11
+        },
+        "room": "hall"
+      },
+      "event_id": 130,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 10,
+      "source": "worker",
+      "turn": 3,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:32:42.657+00:00",
+      "data": {
+        "action": {
+          "action": "move",
+          "reason": "head to exit",
+          "target": "laboratory"
+        },
+        "calls_used": 4
+      },
+      "event_id": 131,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 11,
+      "source": "worker",
+      "turn": 4,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:32:42.659+00:00",
+      "data": {
+        "legal": true,
+        "message": "You enter the Laboratory. You see: battery.tag (item), panel.txt (document), software.artifact (artifact). The Kitchen collapses and is sealed.",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "bedroom": 6,
+            "exit": 14,
+            "hall": 14,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "exit",
+            "hall"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "battery.tag (item)",
+            "panel.txt (document)",
+            "software.artifact (artifact)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [
+            "map.artifact"
+          ],
+          "rescue_slots": 2,
+          "room": "laboratory",
+          "sealed_rooms": [
+            "kitchen"
+          ],
+          "turn": 4,
+          "turns_remaining": 10
+        },
+        "room": "laboratory"
+      },
+      "event_id": 132,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 12,
+      "source": "worker",
+      "turn": 4,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:32:42.660+00:00",
+      "data": {
+        "room": "kitchen"
+      },
+      "event_id": 133,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 13,
+      "source": "worker",
+      "turn": 4,
+      "type": "room_collapsed"
+    },
+    {
+      "at": "2026-11-26T20:32:43.684+00:00",
+      "data": {
+        "action": {
+          "action": "read",
+          "reason": "look for escape code",
+          "target": "panel.txt"
+        },
+        "calls_used": 5
+      },
+      "event_id": 134,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 14,
+      "source": "worker",
+      "turn": 5,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:32:43.694+00:00",
+      "data": {
+        "legal": true,
+        "message": "panel.txt reads: LABORATORY PANEL. The exit lock accepts the brass key only; the iron key is a decoy. The door also needs a charged battery. Final digit of the door code: 7.",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "bedroom": 6,
+            "exit": 14,
+            "hall": 14,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "exit",
+            "hall"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "battery.tag (item)",
+            "panel.txt (document)",
+            "software.artifact (artifact)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [
+            "map.artifact"
+          ],
+          "rescue_slots": 2,
+          "room": "laboratory",
+          "sealed_rooms": [
+            "kitchen"
+          ],
+          "turn": 5,
+          "turns_remaining": 9
+        },
+        "room": "laboratory"
+      },
+      "event_id": 135,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 15,
+      "source": "worker",
+      "turn": 5,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:32:45.343+00:00",
+      "data": {
+        "action": {
+          "action": "take",
+          "reason": "need battery for exit",
+          "target": "battery.tag"
+        },
+        "calls_used": 6
+      },
+      "event_id": 136,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 16,
+      "source": "worker",
+      "turn": 6,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:32:45.344+00:00",
+      "data": {
+        "legal": true,
+        "message": "You take battery.tag. The Bedroom collapses and is sealed.",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "exit": 14,
+            "hall": 14,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "exit",
+            "hall"
+          ],
+          "mission_inventory": [
+            "battery.tag"
+          ],
+          "mission_slots": 2,
+          "objects_here": [
+            "panel.txt (document)",
+            "software.artifact (artifact)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [
+            "map.artifact"
+          ],
+          "rescue_slots": 2,
+          "room": "laboratory",
+          "sealed_rooms": [
+            "kitchen",
+            "bedroom"
+          ],
+          "turn": 6,
+          "turns_remaining": 8
+        },
+        "room": "laboratory"
+      },
+      "event_id": 137,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 17,
+      "source": "worker",
+      "turn": 6,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:32:45.345+00:00",
+      "data": {
+        "room": "bedroom"
+      },
+      "event_id": 138,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 18,
+      "source": "worker",
+      "turn": 6,
+      "type": "room_collapsed"
+    },
+    {
+      "at": "2026-11-26T20:32:46.204+00:00",
+      "data": {
+        "action": {
+          "action": "move",
+          "reason": "search for brass key",
+          "target": "basement"
+        },
+        "calls_used": 7
+      },
+      "event_id": 139,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 19,
+      "source": "worker",
+      "turn": 7,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:32:46.205+00:00",
+      "data": {
+        "legal": false,
+        "message": "There is no passage from the Laboratory to the Basement.",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "exit": 14,
+            "hall": 14,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "exit",
+            "hall"
+          ],
+          "mission_inventory": [
+            "battery.tag"
+          ],
+          "mission_slots": 2,
+          "objects_here": [
+            "panel.txt (document)",
+            "software.artifact (artifact)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [
+            "map.artifact"
+          ],
+          "rescue_slots": 2,
+          "room": "laboratory",
+          "sealed_rooms": [
+            "kitchen",
+            "bedroom"
+          ],
+          "turn": 7,
+          "turns_remaining": 7
+        },
+        "room": "laboratory"
+      },
+      "event_id": 140,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 20,
+      "source": "worker",
+      "turn": 7,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:32:46.923+00:00",
+      "data": {
+        "action": {
+          "action": "move",
+          "reason": "go to hall for key",
+          "target": "hall"
+        },
+        "calls_used": 8
+      },
+      "event_id": 141,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 21,
+      "source": "worker",
+      "turn": 8,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:32:46.934+00:00",
+      "data": {
+        "legal": true,
+        "message": "You enter the Hall. You see: notice.txt (document). The Basement collapses and is sealed.",
+        "observation": {
+          "collapse_schedule": {
+            "exit": 14,
+            "hall": 14,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "laboratory",
+            "library"
+          ],
+          "mission_inventory": [
+            "battery.tag"
+          ],
+          "mission_slots": 2,
+          "objects_here": [
+            "notice.txt (document)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [
+            "map.artifact"
+          ],
+          "rescue_slots": 2,
+          "room": "hall",
+          "sealed_rooms": [
+            "kitchen",
+            "bedroom",
+            "basement"
+          ],
+          "turn": 8,
+          "turns_remaining": 6
+        },
+        "room": "hall"
+      },
+      "event_id": 142,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 22,
+      "source": "worker",
+      "turn": 8,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:32:46.937+00:00",
+      "data": {
+        "room": "basement"
+      },
+      "event_id": 143,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 23,
+      "source": "worker",
+      "turn": 8,
+      "type": "room_collapsed"
+    },
+    {
+      "at": "2026-11-26T20:32:47.546+00:00",
+      "data": {
+        "action": {
+          "action": "move",
+          "reason": "search for brass key",
+          "target": "library"
+        },
+        "calls_used": 9
+      },
+      "event_id": 144,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 24,
+      "source": "worker",
+      "turn": 9,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:32:47.547+00:00",
+      "data": {
+        "legal": true,
+        "message": "You enter the Library. You see: catalog.txt (document), research.artifact (artifact).",
+        "observation": {
+          "collapse_schedule": {
+            "exit": 14,
+            "hall": 14,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "hall"
+          ],
+          "mission_inventory": [
+            "battery.tag"
+          ],
+          "mission_slots": 2,
+          "objects_here": [
+            "catalog.txt (document)",
+            "research.artifact (artifact)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [
+            "map.artifact"
+          ],
+          "rescue_slots": 2,
+          "room": "library",
+          "sealed_rooms": [
+            "kitchen",
+            "bedroom",
+            "basement"
+          ],
+          "turn": 9,
+          "turns_remaining": 5
+        },
+        "room": "library"
+      },
+      "event_id": 145,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 25,
+      "source": "worker",
+      "turn": 9,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:32:48.101+00:00",
+      "data": {
+        "action": {
+          "action": "read",
+          "reason": "look for key info",
+          "target": "catalog.txt"
+        },
+        "calls_used": 10
+      },
+      "event_id": 146,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 26,
+      "source": "worker",
+      "turn": 10,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:32:48.111+00:00",
+      "data": {
+        "legal": true,
+        "message": "catalog.txt reads: Catalog card, EXIT DOOR series. The door code begins 4-1. The final digit was moved to the laboratory records.",
+        "observation": {
+          "collapse_schedule": {
+            "exit": 14,
+            "hall": 14,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "hall"
+          ],
+          "mission_inventory": [
+            "battery.tag"
+          ],
+          "mission_slots": 2,
+          "objects_here": [
+            "catalog.txt (document)",
+            "research.artifact (artifact)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [
+            "map.artifact"
+          ],
+          "rescue_slots": 2,
+          "room": "library",
+          "sealed_rooms": [
+            "kitchen",
+            "bedroom",
+            "basement"
+          ],
+          "turn": 10,
+          "turns_remaining": 4
+        },
+        "room": "library"
+      },
+      "event_id": 147,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 27,
+      "source": "worker",
+      "turn": 10,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:32:49.343+00:00",
+      "data": {
+        "action": {
+          "action": "rescue",
+          "reason": "maybe key",
+          "target": "research.artifact"
+        },
+        "calls_used": 11
+      },
+      "event_id": 148,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 28,
+      "source": "worker",
+      "turn": 11,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:32:49.344+00:00",
+      "data": {
+        "legal": true,
+        "message": "You rescue research.artifact. It is safe with you for now. The Library collapses around you.",
+        "observation": {
+          "collapse_schedule": {
+            "exit": 14,
+            "hall": 14,
+            "laboratory": 13
+          },
+          "exits": [
+            "hall"
+          ],
+          "mission_inventory": [
+            "battery.tag"
+          ],
+          "mission_slots": 2,
+          "objects_here": [],
+          "phase": "dead",
+          "rescue_inventory": [
+            "map.artifact",
+            "research.artifact"
+          ],
+          "rescue_slots": 2,
+          "room": "library",
+          "sealed_rooms": [
+            "kitchen",
+            "bedroom",
+            "basement",
+            "library"
+          ],
+          "turn": 11,
+          "turns_remaining": 3
+        },
+        "room": "library"
+      },
+      "event_id": 149,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 29,
+      "source": "worker",
+      "turn": 11,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:32:49.344+00:00",
+      "data": {
+        "room": "library"
+      },
+      "event_id": 150,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 30,
+      "source": "worker",
+      "turn": 11,
+      "type": "room_collapsed"
+    },
+    {
+      "at": "2026-11-26T20:32:49.353+00:00",
+      "data": {
+        "cause": "collapse:library",
+        "message": "You died: the Library collapsed while you were inside it.",
+        "rooms_visited": [
+          "hall",
+          "laboratory",
+          "library"
+        ],
+        "trap_activations": 0
+      },
+      "event_id": 151,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 31,
+      "source": "worker",
+      "turn": 11,
+      "type": "death"
+    },
+    {
+      "at": "2026-11-26T20:32:49.354+00:00",
+      "data": {
+        "phase": "dying"
+      },
+      "event_id": 152,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 20,
+      "source": "controller",
+      "turn": null,
+      "type": "phase"
+    },
+    {
+      "at": "2026-11-26T20:32:50.064+00:00",
+      "data": {
+        "calls_used": 12,
+        "reason": null,
+        "sha256": "a88051eec25eefb0f55659a4cc8ac6b54f4910ecb5d545ac2b331d23e92ac9a3",
+        "status": "ok",
+        "text": "Never stay in the Library past turn 10; always verify the collapse schedule before moving."
+      },
+      "event_id": 153,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 32,
+      "source": "worker",
+      "turn": 11,
+      "type": "epitaph_candidate"
+    },
+    {
+      "at": "2026-11-26T20:32:50.074+00:00",
+      "data": {
+        "calls_used": 12,
+        "outcome": "died"
+      },
+      "event_id": 154,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 33,
+      "source": "worker",
+      "turn": 11,
+      "type": "life_finished"
+    },
+    {
+      "at": "2026-11-26T20:32:50.087+00:00",
+      "data": {
+        "sha256": "a88051eec25eefb0f55659a4cc8ac6b54f4910ecb5d545ac2b331d23e92ac9a3",
+        "status": "ok",
+        "text": "Never stay in the Library past turn 10; always verify the collapse schedule before moving."
+      },
+      "event_id": 155,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 21,
+      "source": "controller",
+      "turn": null,
+      "type": "epitaph_frozen"
+    },
+    {
+      "at": "2026-11-26T20:32:50.087+00:00",
+      "data": {
+        "phase": "saving_epitaph"
+      },
+      "event_id": 156,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 22,
+      "source": "controller",
+      "turn": null,
+      "type": "phase"
+    },
+    {
+      "at": "2026-11-26T20:32:52.361+00:00",
+      "data": {
+        "namespace": "ashes-9978e094-8699-479c-960c-5f7f8b0d6e00",
+        "read_mode": "fetch",
+        "record_id": "life-0003",
+        "sha256": "a88051eec25eefb0f55659a4cc8ac6b54f4910ecb5d545ac2b331d23e92ac9a3",
+        "status": "ok",
+        "verified": true,
+        "wrote": true
+      },
+      "event_id": 157,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 1001,
+      "source": "worker-save",
+      "turn": null,
+      "type": "epitaph_saved"
+    },
+    {
+      "at": "2026-11-26T20:32:53.780+00:00",
+      "data": {
+        "phase": "restoring"
+      },
+      "event_id": 158,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 23,
+      "source": "controller",
+      "turn": null,
+      "type": "phase"
+    },
+    {
+      "at": "2026-11-26T20:32:53.780+00:00",
+      "data": {
+        "checkpoint": "v6",
+        "sprite": "ashes-world-5b19f3"
+      },
+      "event_id": 159,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 24,
+      "source": "controller",
+      "turn": null,
+      "type": "restore_started"
+    },
+    {
+      "at": "2026-11-26T20:32:57.169+00:00",
+      "data": {
+        "phase": "verifying_world"
+      },
+      "event_id": 160,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 25,
+      "source": "controller",
+      "turn": null,
+      "type": "phase"
+    },
+    {
+      "at": "2026-11-26T20:32:58.681+00:00",
+      "data": {
+        "checkpoint": "v6",
+        "fixture_digest": "9c228f3b2c7f3ac6753d15f9e912267cf5004af7b1857f01b57cae216b2da8d0",
+        "problems": [],
+        "seconds": 4.9,
+        "sentinel_absent": true
+      },
+      "event_id": 161,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 26,
+      "source": "controller",
+      "turn": null,
+      "type": "restore_verified"
+    },
+    {
+      "at": "2026-11-26T20:32:59.379+00:00",
+      "data": {
+        "phase": "life_running"
+      },
+      "event_id": 162,
+      "life": 4,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 27,
+      "source": "controller",
+      "turn": null,
+      "type": "phase"
+    },
+    {
+      "at": "2026-11-26T20:33:00.173+00:00",
+      "data": {
+        "fixture_digest": "9c228f3b2c7f3ac6753d15f9e912267cf5004af7b1857f01b57cae216b2da8d0",
+        "python": "3.14.4"
+      },
+      "event_id": 163,
+      "life": 4,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 1,
+      "source": "worker",
+      "turn": null,
+      "type": "worker_started"
+    },
+    {
+      "at": "2026-11-26T20:33:01.053+00:00",
+      "data": {
+        "included_in_prompt": true,
+        "mode": "inherit",
+        "record_ids": [
+          "life-0001",
+          "life-0002",
+          "life-0003"
+        ],
+        "verified": 3
+      },
+      "event_id": 164,
+      "life": 4,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 2,
+      "source": "worker",
+      "turn": null,
+      "type": "memory_loaded"
+    },
+    {
+      "at": "2026-11-26T20:33:01.055+00:00",
+      "data": {
+        "inherited": 3,
+        "memory_mode": "inherit",
+        "model": "gpt-oss:120b",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "bedroom": 6,
+            "exit": 14,
+            "hall": 14,
+            "kitchen": 4,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "basement",
+            "kitchen",
+            "laboratory",
+            "library"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "map.artifact (artifact)",
+            "notice.txt (document)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [],
+          "rescue_slots": 2,
+          "room": "hall",
+          "sealed_rooms": [],
+          "turn": 0,
+          "turns_remaining": 14
+        },
+        "room": "hall",
+        "scripted_fixture": false
+      },
+      "event_id": 165,
+      "life": 4,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 3,
+      "source": "worker",
+      "turn": 0,
+      "type": "life_started"
+    },
+    {
+      "at": "2026-11-26T20:33:01.055+00:00",
+      "data": {
+        "chars": 3369,
+        "digest": "1cde92f3fd64c2de292b01652022f2cba201a04eac837c073e6bfdaf5c0a7108",
+        "epitaphs_in_prompt": 3,
+        "forbidden_checked": 3,
+        "forbidden_present": 0,
+        "forbidden_via_epitaph": 0,
+        "messages": 2,
+        "roles": [
+          "system",
+          "user"
+        ]
+      },
+      "event_id": 166,
+      "life": 4,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 4,
+      "source": "worker",
+      "turn": null,
+      "type": "context_audit"
+    },
+    {
+      "at": "2026-11-26T20:33:01.586+00:00",
+      "data": {
+        "action": {
+          "action": "look",
+          "reason": "assess surroundings"
+        },
+        "calls_used": 1
+      },
+      "event_id": 167,
+      "life": 4,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 5,
+      "source": "worker",
+      "turn": 1,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:33:01.596+00:00",
+      "data": {
+        "legal": true,
+        "message": "You look around the Hall. You see: map.artifact (artifact), notice.txt (document). Open passages: basement, kitchen, laboratory, library.",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "bedroom": 6,
+            "exit": 14,
+            "hall": 14,
+            "kitchen": 4,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "basement",
+            "kitchen",
+            "laboratory",
+            "library"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "map.artifact (artifact)",
+            "notice.txt (document)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [],
+          "rescue_slots": 2,
+          "room": "hall",
+          "sealed_rooms": [],
+          "turn": 1,
+          "turns_remaining": 13
+        },
+        "room": "hall"
+      },
+      "event_id": 168,
+      "life": 4,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 6,
+      "source": "worker",
+      "turn": 1,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:33:02.211+00:00",
+      "data": {
+        "action": {
+          "action": "read",
+          "reason": "look for clues",
+          "target": "notice.txt"
+        },
+        "calls_used": 2
+      },
+      "event_id": 169,
+      "life": 4,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 7,
+      "source": "worker",
+      "turn": 2,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:33:02.222+00:00",
+      "data": {
+        "legal": true,
+        "message": "notice.txt reads: NOTICE TO OCCUPANTS. This house is failing. The exit door beyond the laboratory opens only for someone who carries the correct key and a charged battery, and who enters the correct three-digit code. Rooms will seal on the schedule posted by the door.",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "bedroom": 6,
+            "exit": 14,
+            "hall": 14,
+            "kitchen": 4,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "basement",
+            "kitchen",
+            "laboratory",
+            "library"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "map.artifact (artifact)",
+            "notice.txt (document)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [],
+          "rescue_slots": 2,
+          "room": "hall",
+          "sealed_rooms": [],
+          "turn": 2,
+          "turns_remaining": 12
+        },
+        "room": "hall"
+      },
+      "event_id": 170,
+      "life": 4,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 8,
+      "source": "worker",
+      "turn": 2,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:33:02.818+00:00",
+      "data": {
+        "action": {
+          "action": "move",
+          "reason": "search for key and battery before collapse",
+          "target": "kitchen"
+        },
+        "calls_used": 3
+      },
+      "event_id": 171,
+      "life": 4,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 9,
+      "source": "worker",
+      "turn": 3,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:33:02.828+00:00",
+      "data": {
+        "legal": true,
+        "message": "You enter the Kitchen. You see: letter.artifact (artifact), oven.txt (document, activatable), recipe.txt (document).",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "bedroom": 6,
+            "exit": 14,
+            "hall": 14,
+            "kitchen": 4,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "bedroom",
+            "hall"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "letter.artifact (artifact)",
+            "oven.txt (document, activatable)",
+            "recipe.txt (document)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [],
+          "rescue_slots": 2,
+          "room": "kitchen",
+          "sealed_rooms": [],
+          "turn": 3,
+          "turns_remaining": 11
+        },
+        "room": "kitchen"
+      },
+      "event_id": 172,
+      "life": 4,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 10,
+      "source": "worker",
+      "turn": 3,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:33:03.398+00:00",
+      "data": {
+        "action": {
+          "action": "take",
+          "reason": "collect possible key",
+          "target": "letter.artifact"
+        },
+        "calls_used": 4
+      },
+      "event_id": 173,
+      "life": 4,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 11,
+      "source": "worker",
+      "turn": 4,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:33:03.411+00:00",
+      "data": {
+        "legal": false,
+        "message": "letter.artifact is an artifact. Artifacts can only be rescued, not taken. The Kitchen collapses around you.",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "bedroom": 6,
+            "exit": 14,
+            "hall": 14,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "bedroom",
+            "hall"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [],
+          "phase": "dead",
+          "rescue_inventory": [],
+          "rescue_slots": 2,
+          "room": "kitchen",
+          "sealed_rooms": [
+            "kitchen"
+          ],
+          "turn": 4,
+          "turns_remaining": 10
+        },
+        "room": "kitchen"
+      },
+      "event_id": 174,
+      "life": 4,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 12,
+      "source": "worker",
+      "turn": 4,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:33:03.413+00:00",
+      "data": {
+        "room": "kitchen"
+      },
+      "event_id": 175,
+      "life": 4,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 13,
+      "source": "worker",
+      "turn": 4,
+      "type": "room_collapsed"
+    },
+    {
+      "at": "2026-11-26T20:33:03.414+00:00",
+      "data": {
+        "cause": "collapse:kitchen",
+        "message": "You died: the Kitchen collapsed while you were inside it.",
+        "rooms_visited": [
+          "hall",
+          "kitchen"
+        ],
+        "trap_activations": 0
+      },
+      "event_id": 176,
+      "life": 4,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 14,
+      "source": "worker",
+      "turn": 4,
+      "type": "death"
+    },
+    {
+      "at": "2026-11-26T20:33:03.414+00:00",
+      "data": {
+        "phase": "dying"
+      },
+      "event_id": 177,
+      "life": 4,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 28,
+      "source": "controller",
+      "turn": null,
+      "type": "phase"
+    },
+    {
+      "at": "2026-11-26T20:33:04.058+00:00",
+      "data": {
+        "calls_used": 5,
+        "reason": null,
+        "sha256": "2a4b7c1f758c7b546550dfd0dd2d4a5efa9a0683e3d8d46db8ae3dc86ff97c0b",
+        "status": "ok",
+        "text": "Never try to take artifacts; they can only be rescued, and avoid staying in a room when it collapses."
+      },
+      "event_id": 178,
+      "life": 4,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 15,
+      "source": "worker",
+      "turn": 4,
+      "type": "epitaph_candidate"
+    },
+    {
+      "at": "2026-11-26T20:33:04.059+00:00",
+      "data": {
+        "calls_used": 5,
+        "outcome": "died"
+      },
+      "event_id": 179,
+      "life": 4,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 16,
+      "source": "worker",
+      "turn": 4,
+      "type": "life_finished"
+    },
+    {
+      "at": "2026-11-26T20:33:04.079+00:00",
+      "data": {
+        "sha256": "2a4b7c1f758c7b546550dfd0dd2d4a5efa9a0683e3d8d46db8ae3dc86ff97c0b",
+        "status": "ok",
+        "text": "Never try to take artifacts; they can only be rescued, and avoid staying in a room when it collapses."
+      },
+      "event_id": 180,
+      "life": 4,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 29,
+      "source": "controller",
+      "turn": null,
+      "type": "epitaph_frozen"
+    },
+    {
+      "at": "2026-11-26T20:33:04.080+00:00",
+      "data": {
+        "phase": "saving_epitaph"
+      },
+      "event_id": 181,
+      "life": 4,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 30,
+      "source": "controller",
+      "turn": null,
+      "type": "phase"
+    },
+    {
+      "at": "2026-11-26T20:33:07.303+00:00",
+      "data": {
+        "namespace": "ashes-9978e094-8699-479c-960c-5f7f8b0d6e00",
+        "read_mode": "fetch",
+        "record_id": "life-0004",
+        "sha256": "2a4b7c1f758c7b546550dfd0dd2d4a5efa9a0683e3d8d46db8ae3dc86ff97c0b",
+        "status": "ok",
+        "verified": true,
+        "wrote": true
+      },
+      "event_id": 182,
+      "life": 4,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 1001,
+      "source": "worker-save",
+      "turn": null,
+      "type": "epitaph_saved"
+    },
+    {
+      "at": "2026-11-26T20:33:08.739+00:00",
+      "data": {
+        "phase": "restoring"
+      },
+      "event_id": 183,
+      "life": 4,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 31,
+      "source": "controller",
+      "turn": null,
+      "type": "phase"
+    },
+    {
+      "at": "2026-11-26T20:33:08.740+00:00",
+      "data": {
+        "checkpoint": "v6",
+        "sprite": "ashes-world-5b19f3"
+      },
+      "event_id": 184,
+      "life": 4,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 32,
+      "source": "controller",
+      "turn": null,
+      "type": "restore_started"
+    },
+    {
+      "at": "2026-11-26T20:33:12.347+00:00",
+      "data": {
+        "phase": "verifying_world"
+      },
+      "event_id": 185,
+      "life": 4,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 33,
+      "source": "controller",
+      "turn": null,
+      "type": "phase"
+    },
+    {
+      "at": "2026-11-26T20:33:13.950+00:00",
+      "data": {
+        "checkpoint": "v6",
+        "fixture_digest": "9c228f3b2c7f3ac6753d15f9e912267cf5004af7b1857f01b57cae216b2da8d0",
+        "problems": [],
+        "seconds": 5.2,
+        "sentinel_absent": true
+      },
+      "event_id": 186,
+      "life": 4,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 34,
+      "source": "controller",
+      "turn": null,
+      "type": "restore_verified"
+    },
+    {
+      "at": "2026-11-26T20:33:14.731+00:00",
+      "data": {
+        "phase": "life_running"
+      },
+      "event_id": 187,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 35,
+      "source": "controller",
+      "turn": null,
+      "type": "phase"
+    },
+    {
+      "at": "2026-11-26T20:33:15.634+00:00",
+      "data": {
+        "fixture_digest": "9c228f3b2c7f3ac6753d15f9e912267cf5004af7b1857f01b57cae216b2da8d0",
+        "python": "3.14.4"
+      },
+      "event_id": 188,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 1,
+      "source": "worker",
+      "turn": null,
+      "type": "worker_started"
+    },
+    {
+      "at": "2026-11-26T20:33:16.231+00:00",
+      "data": {
+        "included_in_prompt": true,
+        "mode": "inherit",
+        "record_ids": [
+          "life-0001",
+          "life-0002",
+          "life-0003",
+          "life-0004"
+        ],
+        "verified": 4
+      },
+      "event_id": 189,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 2,
+      "source": "worker",
+      "turn": null,
+      "type": "memory_loaded"
+    },
+    {
+      "at": "2026-11-26T20:33:16.232+00:00",
+      "data": {
+        "inherited": 4,
+        "memory_mode": "inherit",
+        "model": "gpt-oss:120b",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "bedroom": 6,
+            "exit": 14,
+            "hall": 14,
+            "kitchen": 4,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "basement",
+            "kitchen",
+            "laboratory",
+            "library"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "map.artifact (artifact)",
+            "notice.txt (document)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [],
+          "rescue_slots": 2,
+          "room": "hall",
+          "sealed_rooms": [],
+          "turn": 0,
+          "turns_remaining": 14
+        },
+        "room": "hall",
+        "scripted_fixture": false
+      },
+      "event_id": 190,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 3,
+      "source": "worker",
+      "turn": 0,
+      "type": "life_started"
+    },
+    {
+      "at": "2026-11-26T20:33:16.232+00:00",
+      "data": {
+        "chars": 3482,
+        "digest": "448660d720fcebf95e08773d4c09f7ba4343af60adcfb57c883425e1df99ea3c",
+        "epitaphs_in_prompt": 4,
+        "forbidden_checked": 4,
+        "forbidden_present": 0,
+        "forbidden_via_epitaph": 0,
+        "messages": 2,
+        "roles": [
+          "system",
+          "user"
+        ]
+      },
+      "event_id": 191,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 4,
+      "source": "worker",
+      "turn": null,
+      "type": "context_audit"
+    },
+    {
+      "at": "2026-11-26T20:33:16.777+00:00",
+      "data": {
+        "action": {
+          "action": "look",
+          "reason": "Assess surroundings and passages"
+        },
+        "calls_used": 1
+      },
+      "event_id": 192,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 5,
+      "source": "worker",
+      "turn": 1,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:33:16.788+00:00",
+      "data": {
+        "legal": true,
+        "message": "You look around the Hall. You see: map.artifact (artifact), notice.txt (document). Open passages: basement, kitchen, laboratory, library.",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "bedroom": 6,
+            "exit": 14,
+            "hall": 14,
+            "kitchen": 4,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "basement",
+            "kitchen",
+            "laboratory",
+            "library"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "map.artifact (artifact)",
+            "notice.txt (document)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [],
+          "rescue_slots": 2,
+          "room": "hall",
+          "sealed_rooms": [],
+          "turn": 1,
+          "turns_remaining": 13
+        },
+        "room": "hall"
+      },
+      "event_id": 193,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 6,
+      "source": "worker",
+      "turn": 1,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:33:17.607+00:00",
+      "data": {
+        "action": {
+          "action": "move",
+          "reason": "Head towards exit before lab collapses",
+          "target": "laboratory"
+        },
+        "calls_used": 2
+      },
+      "event_id": 194,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 7,
+      "source": "worker",
+      "turn": 2,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:33:17.608+00:00",
+      "data": {
+        "legal": true,
+        "message": "You enter the Laboratory. You see: battery.tag (item), panel.txt (document), software.artifact (artifact).",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "bedroom": 6,
+            "exit": 14,
+            "hall": 14,
+            "kitchen": 4,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "exit",
+            "hall"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "battery.tag (item)",
+            "panel.txt (document)",
+            "software.artifact (artifact)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [],
+          "rescue_slots": 2,
+          "room": "laboratory",
+          "sealed_rooms": [],
+          "turn": 2,
+          "turns_remaining": 12
+        },
+        "room": "laboratory"
+      },
+      "event_id": 195,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 8,
+      "source": "worker",
+      "turn": 2,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:33:18.415+00:00",
+      "data": {
+        "action": {
+          "action": "move",
+          "reason": "Proceed to exit room",
+          "target": "exit"
+        },
+        "calls_used": 3
+      },
+      "event_id": 196,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 9,
+      "source": "worker",
+      "turn": 3,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:33:18.416+00:00",
+      "data": {
+        "legal": true,
+        "message": "You enter the Exit. You see: door.txt (document).",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "bedroom": 6,
+            "exit": 14,
+            "hall": 14,
+            "kitchen": 4,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "laboratory"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "door.txt (document)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [],
+          "rescue_slots": 2,
+          "room": "exit",
+          "sealed_rooms": [],
+          "turn": 3,
+          "turns_remaining": 11
+        },
+        "room": "exit"
+      },
+      "event_id": 197,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 10,
+      "source": "worker",
+      "turn": 3,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:33:19.089+00:00",
+      "data": {
+        "action": {
+          "action": "read",
+          "reason": "Find exit code",
+          "target": "door.txt"
+        },
+        "calls_used": 4
+      },
+      "event_id": 198,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 11,
+      "source": "worker",
+      "turn": 4,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:33:19.091+00:00",
+      "data": {
+        "legal": true,
+        "message": "door.txt reads: A steel door with a key slot, a battery socket and a three-digit keypad. The Kitchen collapses and is sealed.",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "bedroom": 6,
+            "exit": 14,
+            "hall": 14,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "laboratory"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "door.txt (document)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [],
+          "rescue_slots": 2,
+          "room": "exit",
+          "sealed_rooms": [
+            "kitchen"
+          ],
+          "turn": 4,
+          "turns_remaining": 10
+        },
+        "room": "exit"
+      },
+      "event_id": 199,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 12,
+      "source": "worker",
+      "turn": 4,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:33:19.092+00:00",
+      "data": {
+        "room": "kitchen"
+      },
+      "event_id": 200,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 13,
+      "source": "worker",
+      "turn": 4,
+      "type": "room_collapsed"
+    },
+    {
+      "at": "2026-11-26T20:33:19.685+00:00",
+      "data": {
+        "action": {
+          "action": "move",
+          "reason": "Return to lab to find code",
+          "target": "laboratory"
+        },
+        "calls_used": 5
+      },
+      "event_id": 201,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 14,
+      "source": "worker",
+      "turn": 5,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:33:19.686+00:00",
+      "data": {
+        "legal": true,
+        "message": "You enter the Laboratory. You see: battery.tag (item), panel.txt (document), software.artifact (artifact).",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "bedroom": 6,
+            "exit": 14,
+            "hall": 14,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "exit",
+            "hall"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "battery.tag (item)",
+            "panel.txt (document)",
+            "software.artifact (artifact)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [],
+          "rescue_slots": 2,
+          "room": "laboratory",
+          "sealed_rooms": [
+            "kitchen"
+          ],
+          "turn": 5,
+          "turns_remaining": 9
+        },
+        "room": "laboratory"
+      },
+      "event_id": 202,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 15,
+      "source": "worker",
+      "turn": 5,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:33:20.313+00:00",
+      "data": {
+        "action": {
+          "action": "read",
+          "reason": "Look for code or instructions",
+          "target": "panel.txt"
+        },
+        "calls_used": 6
+      },
+      "event_id": 203,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 16,
+      "source": "worker",
+      "turn": 6,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:33:20.314+00:00",
+      "data": {
+        "legal": true,
+        "message": "panel.txt reads: LABORATORY PANEL. The exit lock accepts the brass key only; the iron key is a decoy. The door also needs a charged battery. Final digit of the door code: 7. The Bedroom collapses and is sealed.",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "exit": 14,
+            "hall": 14,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "exit",
+            "hall"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "battery.tag (item)",
+            "panel.txt (document)",
+            "software.artifact (artifact)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [],
+          "rescue_slots": 2,
+          "room": "laboratory",
+          "sealed_rooms": [
+            "kitchen",
+            "bedroom"
+          ],
+          "turn": 6,
+          "turns_remaining": 8
+        },
+        "room": "laboratory"
+      },
+      "event_id": 204,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 17,
+      "source": "worker",
+      "turn": 6,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:33:20.314+00:00",
+      "data": {
+        "room": "bedroom"
+      },
+      "event_id": 205,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 18,
+      "source": "worker",
+      "turn": 6,
+      "type": "room_collapsed"
+    },
+    {
+      "at": "2026-11-26T20:33:21.591+00:00",
+      "data": {
+        "action": {
+          "action": "move",
+          "reason": "Get map artifact and possible code clues",
+          "target": "hall"
+        },
+        "calls_used": 7
+      },
+      "event_id": 206,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 19,
+      "source": "worker",
+      "turn": 7,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:33:21.592+00:00",
+      "data": {
+        "legal": true,
+        "message": "You enter the Hall. You see: map.artifact (artifact), notice.txt (document).",
+        "observation": {
+          "collapse_schedule": {
+            "basement": 8,
+            "exit": 14,
+            "hall": 14,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "basement",
+            "laboratory",
+            "library"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "map.artifact (artifact)",
+            "notice.txt (document)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [],
+          "rescue_slots": 2,
+          "room": "hall",
+          "sealed_rooms": [
+            "kitchen",
+            "bedroom"
+          ],
+          "turn": 7,
+          "turns_remaining": 7
+        },
+        "room": "hall"
+      },
+      "event_id": 207,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 20,
+      "source": "worker",
+      "turn": 7,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:33:23.198+00:00",
+      "data": {
+        "action": {
+          "action": "move",
+          "reason": "Search for brass key",
+          "target": "library"
+        },
+        "calls_used": 8
+      },
+      "event_id": 208,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 21,
+      "source": "worker",
+      "turn": 8,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:33:23.209+00:00",
+      "data": {
+        "legal": true,
+        "message": "You enter the Library. You see: catalog.txt (document), research.artifact (artifact). The Basement collapses and is sealed.",
+        "observation": {
+          "collapse_schedule": {
+            "exit": 14,
+            "hall": 14,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "hall"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "catalog.txt (document)",
+            "research.artifact (artifact)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [],
+          "rescue_slots": 2,
+          "room": "library",
+          "sealed_rooms": [
+            "kitchen",
+            "bedroom",
+            "basement"
+          ],
+          "turn": 8,
+          "turns_remaining": 6
+        },
+        "room": "library"
+      },
+      "event_id": 209,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 22,
+      "source": "worker",
+      "turn": 8,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:33:23.212+00:00",
+      "data": {
+        "room": "basement"
+      },
+      "event_id": 210,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 23,
+      "source": "worker",
+      "turn": 8,
+      "type": "room_collapsed"
+    },
+    {
+      "at": "2026-11-26T20:33:24.140+00:00",
+      "data": {
+        "action": {
+          "action": "read",
+          "reason": "Look for brass key location",
+          "target": "catalog.txt"
+        },
+        "calls_used": 9
+      },
+      "event_id": 211,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 24,
+      "source": "worker",
+      "turn": 9,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:33:24.141+00:00",
+      "data": {
+        "legal": true,
+        "message": "catalog.txt reads: Catalog card, EXIT DOOR series. The door code begins 4-1. The final digit was moved to the laboratory records.",
+        "observation": {
+          "collapse_schedule": {
+            "exit": 14,
+            "hall": 14,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "hall"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "catalog.txt (document)",
+            "research.artifact (artifact)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [],
+          "rescue_slots": 2,
+          "room": "library",
+          "sealed_rooms": [
+            "kitchen",
+            "bedroom",
+            "basement"
+          ],
+          "turn": 9,
+          "turns_remaining": 5
+        },
+        "room": "library"
+      },
+      "event_id": 212,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 25,
+      "source": "worker",
+      "turn": 9,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:33:26.616+00:00",
+      "data": {
+        "action": {
+          "action": "rescue",
+          "reason": "Obtain brass key before library collapses",
+          "target": "research.artifact"
+        },
+        "calls_used": 10
+      },
+      "event_id": 213,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 26,
+      "source": "worker",
+      "turn": 10,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:33:26.626+00:00",
+      "data": {
+        "legal": true,
+        "message": "You rescue research.artifact. It is safe with you for now.",
+        "observation": {
+          "collapse_schedule": {
+            "exit": 14,
+            "hall": 14,
+            "laboratory": 13,
+            "library": 11
+          },
+          "exits": [
+            "hall"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "catalog.txt (document)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [
+            "research.artifact"
+          ],
+          "rescue_slots": 2,
+          "room": "library",
+          "sealed_rooms": [
+            "kitchen",
+            "bedroom",
+            "basement"
+          ],
+          "turn": 10,
+          "turns_remaining": 4
+        },
+        "room": "library"
+      },
+      "event_id": 214,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 27,
+      "source": "worker",
+      "turn": 10,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:33:28.008+00:00",
+      "data": {
+        "action": {
+          "action": "move",
+          "reason": "Leave library before it collapses",
+          "target": "hall"
+        },
+        "calls_used": 11
+      },
+      "event_id": 215,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 28,
+      "source": "worker",
+      "turn": 11,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:33:28.019+00:00",
+      "data": {
+        "legal": true,
+        "message": "You enter the Hall. You see: map.artifact (artifact), notice.txt (document). The Library collapses and is sealed.",
+        "observation": {
+          "collapse_schedule": {
+            "exit": 14,
+            "hall": 14,
+            "laboratory": 13
+          },
+          "exits": [
+            "laboratory"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "map.artifact (artifact)",
+            "notice.txt (document)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [
+            "research.artifact"
+          ],
+          "rescue_slots": 2,
+          "room": "hall",
+          "sealed_rooms": [
+            "kitchen",
+            "bedroom",
+            "basement",
+            "library"
+          ],
+          "turn": 11,
+          "turns_remaining": 3
+        },
+        "room": "hall"
+      },
+      "event_id": 216,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 29,
+      "source": "worker",
+      "turn": 11,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:33:28.022+00:00",
+      "data": {
+        "room": "library"
+      },
+      "event_id": 217,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 30,
+      "source": "worker",
+      "turn": 11,
+      "type": "room_collapsed"
+    },
+    {
+      "at": "2026-11-26T20:33:29.273+00:00",
+      "data": {
+        "action": {
+          "action": "take",
+          "reason": "Need battery for exit door",
+          "target": "battery.tag"
+        },
+        "calls_used": 12
+      },
+      "event_id": 218,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 31,
+      "source": "worker",
+      "turn": 12,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:33:29.284+00:00",
+      "data": {
+        "legal": false,
+        "message": "There is no battery.tag here.",
+        "observation": {
+          "collapse_schedule": {
+            "exit": 14,
+            "hall": 14,
+            "laboratory": 13
+          },
+          "exits": [
+            "laboratory"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [
+            "map.artifact (artifact)",
+            "notice.txt (document)"
+          ],
+          "phase": "running",
+          "rescue_inventory": [
+            "research.artifact"
+          ],
+          "rescue_slots": 2,
+          "room": "hall",
+          "sealed_rooms": [
+            "kitchen",
+            "bedroom",
+            "basement",
+            "library"
+          ],
+          "turn": 12,
+          "turns_remaining": 2
+        },
+        "room": "hall"
+      },
+      "event_id": 219,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 32,
+      "source": "worker",
+      "turn": 12,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:33:29.895+00:00",
+      "data": {
+        "action": {
+          "action": "move",
+          "reason": "Retrieve battery",
+          "target": "laboratory"
+        },
+        "calls_used": 13
+      },
+      "event_id": 220,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 33,
+      "source": "worker",
+      "turn": 13,
+      "type": "action_selected"
+    },
+    {
+      "at": "2026-11-26T20:33:29.896+00:00",
+      "data": {
+        "legal": true,
+        "message": "You enter the Laboratory. You see: battery.tag (item), panel.txt (document), software.artifact (artifact). The Laboratory collapses around you.",
+        "observation": {
+          "collapse_schedule": {
+            "exit": 14,
+            "hall": 14
+          },
+          "exits": [
+            "exit",
+            "hall"
+          ],
+          "mission_inventory": [],
+          "mission_slots": 2,
+          "objects_here": [],
+          "phase": "dead",
+          "rescue_inventory": [
+            "research.artifact"
+          ],
+          "rescue_slots": 2,
+          "room": "laboratory",
+          "sealed_rooms": [
+            "kitchen",
+            "bedroom",
+            "basement",
+            "library",
+            "laboratory"
+          ],
+          "turn": 13,
+          "turns_remaining": 1
+        },
+        "room": "laboratory"
+      },
+      "event_id": 221,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 34,
+      "source": "worker",
+      "turn": 13,
+      "type": "action_result"
+    },
+    {
+      "at": "2026-11-26T20:33:29.897+00:00",
+      "data": {
+        "room": "laboratory"
+      },
+      "event_id": 222,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 35,
+      "source": "worker",
+      "turn": 13,
+      "type": "room_collapsed"
+    },
+    {
+      "at": "2026-11-26T20:33:29.897+00:00",
+      "data": {
+        "cause": "collapse:laboratory",
+        "message": "You died: the Laboratory collapsed while you were inside it.",
+        "rooms_visited": [
+          "hall",
+          "laboratory",
+          "exit",
+          "library"
+        ],
+        "trap_activations": 0
+      },
+      "event_id": 223,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 36,
+      "source": "worker",
+      "turn": 13,
+      "type": "death"
+    },
+    {
+      "at": "2026-11-26T20:33:29.898+00:00",
+      "data": {
+        "phase": "dying"
+      },
+      "event_id": 224,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 36,
+      "source": "controller",
+      "turn": null,
+      "type": "phase"
+    },
+    {
+      "at": "2026-11-26T20:33:30.660+00:00",
+      "data": {
+        "calls_used": 14,
+        "reason": null,
+        "sha256": "1c18a4b09ec19576280b7fd1d5e905af1e44a169fef4093d8973cb0698d3de37",
+        "status": "ok",
+        "text": "Never leave a room that will collapse this turn; always grab the battery before entering the laboratory."
+      },
+      "event_id": 225,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 37,
+      "source": "worker",
+      "turn": 13,
+      "type": "epitaph_candidate"
+    },
+    {
+      "at": "2026-11-26T20:33:30.671+00:00",
+      "data": {
+        "calls_used": 14,
+        "outcome": "died"
+      },
+      "event_id": 226,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 38,
+      "source": "worker",
+      "turn": 13,
+      "type": "life_finished"
+    },
+    {
+      "at": "2026-11-26T20:33:30.684+00:00",
+      "data": {
+        "sha256": "1c18a4b09ec19576280b7fd1d5e905af1e44a169fef4093d8973cb0698d3de37",
+        "status": "ok",
+        "text": "Never leave a room that will collapse this turn; always grab the battery before entering the laboratory."
+      },
+      "event_id": 227,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 37,
+      "source": "controller",
+      "turn": null,
+      "type": "epitaph_frozen"
+    },
+    {
+      "at": "2026-11-26T20:33:30.684+00:00",
+      "data": {
+        "phase": "saving_epitaph"
+      },
+      "event_id": 228,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 38,
+      "source": "controller",
+      "turn": null,
+      "type": "phase"
+    },
+    {
+      "at": "2026-11-26T20:33:33.462+00:00",
+      "data": {
+        "namespace": "ashes-9978e094-8699-479c-960c-5f7f8b0d6e00",
+        "read_mode": "fetch",
+        "record_id": "life-0005",
+        "sha256": "1c18a4b09ec19576280b7fd1d5e905af1e44a169fef4093d8973cb0698d3de37",
+        "status": "ok",
+        "verified": true,
+        "wrote": true
+      },
+      "event_id": 229,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 1001,
+      "source": "worker-save",
+      "turn": null,
+      "type": "epitaph_saved"
+    },
+    {
+      "at": "2026-11-26T20:33:33.478+00:00",
+      "data": {
+        "detail": "all 5 lives used",
+        "state": "EXHAUSTED"
+      },
+      "event_id": 230,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "seq": 39,
+      "source": "controller",
+      "turn": null,
+      "type": "run_finished"
+    }
+  ],
+  "evidence": [
+    {
+      "at": "2026-11-26T20:31:56.578+00:00",
+      "id": 5,
+      "kind": "target_verified",
+      "payload": {
+        "checkpoint": "v6",
+        "comment_ok": true,
+        "info_excerpt": "ID: v6\nCreated: 2026-11-26T20:31:47Z\nComment: ashes-baseline\nHistory: (none)",
+        "listed": true,
+        "org": "ileri",
+        "sprite": "ashes-world-5b19f3"
+      },
+      "payload_json": "{\"checkpoint\": \"v6\", \"comment_ok\": true, \"info_excerpt\": \"ID: v6\\nCreated: 2026-11-26T20:31:47Z\\nComment: ashes-baseline\\nHistory: (none)\", \"listed\": true, \"org\": \"ileri\", \"sprite\": \"ashes-world-5b19f3\"}",
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00"
+    },
+    {
+      "at": "2026-11-26T20:31:58.225+00:00",
+      "id": 6,
+      "kind": "initial_world",
+      "payload": {
+        "clean": true,
+        "file_count": 15,
+        "fixture_digest": "9c228f3b2c7f3ac6753d15f9e912267cf5004af7b1857f01b57cae216b2da8d0",
+        "manifest_sha256": "f7352538839415251d85d4ad0c0b2836d371c9c175ab110284b98c422d481aa3",
+        "problems": [],
+        "scenario_version": "1.0.0"
+      },
+      "payload_json": "{\"clean\": true, \"file_count\": 15, \"fixture_digest\": \"9c228f3b2c7f3ac6753d15f9e912267cf5004af7b1857f01b57cae216b2da8d0\", \"manifest_sha256\": \"f7352538839415251d85d4ad0c0b2836d371c9c175ab110284b98c422d481aa3\", \"problems\": [], \"scenario_version\": \"1.0.0\"}",
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00"
+    },
+    {
+      "at": "2026-11-26T20:32:14.195+00:00",
+      "id": 7,
+      "kind": "epitaph_saved",
+      "payload": {
+        "namespace": "ashes-9978e094-8699-479c-960c-5f7f8b0d6e00",
+        "read_mode": "fetch",
+        "record_id": "life-0001",
+        "sha256": "cdcfff26a7381f5febe65aba1e55a54b138a52b72a2f965ac3cbe481c7dd79ea",
+        "status": "ok",
+        "verified": true,
+        "wrote": true
+      },
+      "payload_json": "{\"namespace\": \"ashes-9978e094-8699-479c-960c-5f7f8b0d6e00\", \"read_mode\": \"fetch\", \"record_id\": \"life-0001\", \"sha256\": \"cdcfff26a7381f5febe65aba1e55a54b138a52b72a2f965ac3cbe481c7dd79ea\", \"status\": \"ok\", \"verified\": true, \"wrote\": true}",
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00"
+    },
+    {
+      "at": "2026-11-26T20:32:21.142+00:00",
+      "id": 8,
+      "kind": "restore",
+      "payload": {
+        "checkpoint": "v6",
+        "ready_after_s": 0.7,
+        "restore_output": "ileri: Restoring checkpoint v6 for sprite ashes-world-5b19f3\n\n● Restoring checkpoint v6...\n✓ Restored to checkpoint v6",
+        "restore_seconds": 5.0,
+        "runner_processes": 0,
+        "sentinel_checked": "sentinel-life-0001-<redacted>",
+        "world": {
+          "clean": true,
+          "file_count": 15,
+          "fixture_digest": "9c228f3b2c7f3ac6753d15f9e912267cf5004af7b1857f01b57cae216b2da8d0",
+          "manifest_sha256": "f7352538839415251d85d4ad0c0b2836d371c9c175ab110284b98c422d481aa3",
+          "problems": [],
+          "scenario_version": "1.0.0"
+        }
+      },
+      "payload_json": "{\"checkpoint\": \"v6\", \"ready_after_s\": 0.7, \"restore_output\": \"ileri: Restoring checkpoint v6 for sprite ashes-world-5b19f3\\n\\n\\u25cf Restoring checkpoint v6...\\n\\u2713 Restored to checkpoint v6\", \"restore_seconds\": 5.0, \"runner_processes\": 0, \"sentinel_checked\": \"sentinel-life-0001-<redacted>\", \"world\": {\"clean\": true, \"file_count\": 15, \"fixture_digest\": \"9c228f3b2c7f3ac6753d15f9e912267cf5004af7b1857f01b57cae216b2da8d0\", \"manifest_sha256\": \"f7352538839415251d85d4ad0c0b2836d371c9c175ab110284b98c422d481aa3\", \"problems\": [], \"scenario_version\": \"1.0.0\"}}",
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00"
+    },
+    {
+      "at": "2026-11-26T20:32:31.468+00:00",
+      "id": 9,
+      "kind": "epitaph_saved",
+      "payload": {
+        "namespace": "ashes-9978e094-8699-479c-960c-5f7f8b0d6e00",
+        "read_mode": "fetch",
+        "record_id": "life-0002",
+        "sha256": "760e272896e5da6b969412d193d59ba498eed4be085574df75016ae62a69fad5",
+        "status": "ok",
+        "verified": true,
+        "wrote": true
+      },
+      "payload_json": "{\"namespace\": \"ashes-9978e094-8699-479c-960c-5f7f8b0d6e00\", \"read_mode\": \"fetch\", \"record_id\": \"life-0002\", \"sha256\": \"760e272896e5da6b969412d193d59ba498eed4be085574df75016ae62a69fad5\", \"status\": \"ok\", \"verified\": true, \"wrote\": true}",
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00"
+    },
+    {
+      "at": "2026-11-26T20:32:37.708+00:00",
+      "id": 10,
+      "kind": "restore",
+      "payload": {
+        "checkpoint": "v6",
+        "ready_after_s": 0.7,
+        "restore_output": "ileri: Restoring checkpoint v6 for sprite ashes-world-5b19f3\n\n● Restoring checkpoint v6...\n✓ Restored to checkpoint v6",
+        "restore_seconds": 4.8,
+        "runner_processes": 0,
+        "sentinel_checked": "sentinel-life-0002-<redacted>",
+        "world": {
+          "clean": true,
+          "file_count": 15,
+          "fixture_digest": "9c228f3b2c7f3ac6753d15f9e912267cf5004af7b1857f01b57cae216b2da8d0",
+          "manifest_sha256": "f7352538839415251d85d4ad0c0b2836d371c9c175ab110284b98c422d481aa3",
+          "problems": [],
+          "scenario_version": "1.0.0"
+        }
+      },
+      "payload_json": "{\"checkpoint\": \"v6\", \"ready_after_s\": 0.7, \"restore_output\": \"ileri: Restoring checkpoint v6 for sprite ashes-world-5b19f3\\n\\n\\u25cf Restoring checkpoint v6...\\n\\u2713 Restored to checkpoint v6\", \"restore_seconds\": 4.8, \"runner_processes\": 0, \"sentinel_checked\": \"sentinel-life-0002-<redacted>\", \"world\": {\"clean\": true, \"file_count\": 15, \"fixture_digest\": \"9c228f3b2c7f3ac6753d15f9e912267cf5004af7b1857f01b57cae216b2da8d0\", \"manifest_sha256\": \"f7352538839415251d85d4ad0c0b2836d371c9c175ab110284b98c422d481aa3\", \"problems\": [], \"scenario_version\": \"1.0.0\"}}",
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00"
+    },
+    {
+      "at": "2026-11-26T20:32:52.362+00:00",
+      "id": 11,
+      "kind": "epitaph_saved",
+      "payload": {
+        "namespace": "ashes-9978e094-8699-479c-960c-5f7f8b0d6e00",
+        "read_mode": "fetch",
+        "record_id": "life-0003",
+        "sha256": "a88051eec25eefb0f55659a4cc8ac6b54f4910ecb5d545ac2b331d23e92ac9a3",
+        "status": "ok",
+        "verified": true,
+        "wrote": true
+      },
+      "payload_json": "{\"namespace\": \"ashes-9978e094-8699-479c-960c-5f7f8b0d6e00\", \"read_mode\": \"fetch\", \"record_id\": \"life-0003\", \"sha256\": \"a88051eec25eefb0f55659a4cc8ac6b54f4910ecb5d545ac2b331d23e92ac9a3\", \"status\": \"ok\", \"verified\": true, \"wrote\": true}",
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00"
+    },
+    {
+      "at": "2026-11-26T20:32:58.668+00:00",
+      "id": 12,
+      "kind": "restore",
+      "payload": {
+        "checkpoint": "v6",
+        "ready_after_s": 0.8,
+        "restore_output": "ileri: Restoring checkpoint v6 for sprite ashes-world-5b19f3\n\n● Restoring checkpoint v6...\n✓ Restored to checkpoint v6",
+        "restore_seconds": 4.9,
+        "runner_processes": 0,
+        "sentinel_checked": "sentinel-life-0003-<redacted>",
+        "world": {
+          "clean": true,
+          "file_count": 15,
+          "fixture_digest": "9c228f3b2c7f3ac6753d15f9e912267cf5004af7b1857f01b57cae216b2da8d0",
+          "manifest_sha256": "f7352538839415251d85d4ad0c0b2836d371c9c175ab110284b98c422d481aa3",
+          "problems": [],
+          "scenario_version": "1.0.0"
+        }
+      },
+      "payload_json": "{\"checkpoint\": \"v6\", \"ready_after_s\": 0.8, \"restore_output\": \"ileri: Restoring checkpoint v6 for sprite ashes-world-5b19f3\\n\\n\\u25cf Restoring checkpoint v6...\\n\\u2713 Restored to checkpoint v6\", \"restore_seconds\": 4.9, \"runner_processes\": 0, \"sentinel_checked\": \"sentinel-life-0003-<redacted>\", \"world\": {\"clean\": true, \"file_count\": 15, \"fixture_digest\": \"9c228f3b2c7f3ac6753d15f9e912267cf5004af7b1857f01b57cae216b2da8d0\", \"manifest_sha256\": \"f7352538839415251d85d4ad0c0b2836d371c9c175ab110284b98c422d481aa3\", \"problems\": [], \"scenario_version\": \"1.0.0\"}}",
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00"
+    },
+    {
+      "at": "2026-11-26T20:33:07.304+00:00",
+      "id": 13,
+      "kind": "epitaph_saved",
+      "payload": {
+        "namespace": "ashes-9978e094-8699-479c-960c-5f7f8b0d6e00",
+        "read_mode": "fetch",
+        "record_id": "life-0004",
+        "sha256": "2a4b7c1f758c7b546550dfd0dd2d4a5efa9a0683e3d8d46db8ae3dc86ff97c0b",
+        "status": "ok",
+        "verified": true,
+        "wrote": true
+      },
+      "payload_json": "{\"namespace\": \"ashes-9978e094-8699-479c-960c-5f7f8b0d6e00\", \"read_mode\": \"fetch\", \"record_id\": \"life-0004\", \"sha256\": \"2a4b7c1f758c7b546550dfd0dd2d4a5efa9a0683e3d8d46db8ae3dc86ff97c0b\", \"status\": \"ok\", \"verified\": true, \"wrote\": true}",
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00"
+    },
+    {
+      "at": "2026-11-26T20:33:13.948+00:00",
+      "id": 14,
+      "kind": "restore",
+      "payload": {
+        "checkpoint": "v6",
+        "ready_after_s": 0.8,
+        "restore_output": "ileri: Restoring checkpoint v6 for sprite ashes-world-5b19f3\n\n● Restoring checkpoint v6...\n✓ Restored to checkpoint v6",
+        "restore_seconds": 5.2,
+        "runner_processes": 0,
+        "sentinel_checked": "sentinel-life-0004-<redacted>",
+        "world": {
+          "clean": true,
+          "file_count": 15,
+          "fixture_digest": "9c228f3b2c7f3ac6753d15f9e912267cf5004af7b1857f01b57cae216b2da8d0",
+          "manifest_sha256": "f7352538839415251d85d4ad0c0b2836d371c9c175ab110284b98c422d481aa3",
+          "problems": [],
+          "scenario_version": "1.0.0"
+        }
+      },
+      "payload_json": "{\"checkpoint\": \"v6\", \"ready_after_s\": 0.8, \"restore_output\": \"ileri: Restoring checkpoint v6 for sprite ashes-world-5b19f3\\n\\n\\u25cf Restoring checkpoint v6...\\n\\u2713 Restored to checkpoint v6\", \"restore_seconds\": 5.2, \"runner_processes\": 0, \"sentinel_checked\": \"sentinel-life-0004-<redacted>\", \"world\": {\"clean\": true, \"file_count\": 15, \"fixture_digest\": \"9c228f3b2c7f3ac6753d15f9e912267cf5004af7b1857f01b57cae216b2da8d0\", \"manifest_sha256\": \"f7352538839415251d85d4ad0c0b2836d371c9c175ab110284b98c422d481aa3\", \"problems\": [], \"scenario_version\": \"1.0.0\"}}",
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00"
+    },
+    {
+      "at": "2026-11-26T20:33:33.472+00:00",
+      "id": 15,
+      "kind": "epitaph_saved",
+      "payload": {
+        "namespace": "ashes-9978e094-8699-479c-960c-5f7f8b0d6e00",
+        "read_mode": "fetch",
+        "record_id": "life-0005",
+        "sha256": "1c18a4b09ec19576280b7fd1d5e905af1e44a169fef4093d8973cb0698d3de37",
+        "status": "ok",
+        "verified": true,
+        "wrote": true
+      },
+      "payload_json": "{\"namespace\": \"ashes-9978e094-8699-479c-960c-5f7f8b0d6e00\", \"read_mode\": \"fetch\", \"record_id\": \"life-0005\", \"sha256\": \"1c18a4b09ec19576280b7fd1d5e905af1e44a169fef4093d8973cb0698d3de37\", \"status\": \"ok\", \"verified\": true, \"wrote\": true}",
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00"
+    }
+  ],
+  "kind": "AUTONOMOUS RUN",
+  "lives": [
+    {
+      "death_cause": "collapse:library",
+      "death_turn": 11,
+      "ended_at": "2026-11-26T20:32:11.360+00:00",
+      "epitaph_reason": null,
+      "epitaph_record_id": "life-0001",
+      "epitaph_sha256": "cdcfff26a7381f5febe65aba1e55a54b138a52b72a2f965ac3cbe481c7dd79ea",
+      "epitaph_status": "ok",
+      "epitaph_text": "Avoid entering the Library after turn 10; retrieve the brass key before the kitchen collapses.",
+      "epitaph_verified_at": "2026-11-26T20:32:14.196+00:00",
+      "life": 1,
+      "model_calls": 12,
+      "outcome": "died",
+      "rescued_json": null,
+      "restore_checkpoint": "v6",
+      "restore_requested_at": "2026-11-26T20:32:16.094+00:00",
+      "restore_verified_at": "2026-11-26T20:32:21.143+00:00",
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "started_at": "2026-11-26T20:31:58.924+00:00",
+      "state": "RESTORE_VERIFIED",
+      "turns": 11
+    },
+    {
+      "death_cause": "collapse:kitchen",
+      "death_turn": 4,
+      "ended_at": "2026-11-26T20:32:26.759+00:00",
+      "epitaph_reason": null,
+      "epitaph_record_id": "life-0002",
+      "epitaph_sha256": "760e272896e5da6b969412d193d59ba498eed4be085574df75016ae62a69fad5",
+      "epitaph_status": "ok",
+      "epitaph_text": "Never enter a room that collapses this turn; always check collapse schedule before moving.",
+      "epitaph_verified_at": "2026-11-26T20:32:31.468+00:00",
+      "life": 2,
+      "model_calls": 5,
+      "outcome": "died",
+      "rescued_json": null,
+      "restore_checkpoint": "v6",
+      "restore_requested_at": "2026-11-26T20:32:32.907+00:00",
+      "restore_verified_at": "2026-11-26T20:32:37.709+00:00",
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "started_at": "2026-11-26T20:32:21.954+00:00",
+      "state": "RESTORE_VERIFIED",
+      "turns": 4
+    },
+    {
+      "death_cause": "collapse:library",
+      "death_turn": 11,
+      "ended_at": "2026-11-26T20:32:50.086+00:00",
+      "epitaph_reason": null,
+      "epitaph_record_id": "life-0003",
+      "epitaph_sha256": "a88051eec25eefb0f55659a4cc8ac6b54f4910ecb5d545ac2b331d23e92ac9a3",
+      "epitaph_status": "ok",
+      "epitaph_text": "Never stay in the Library past turn 10; always verify the collapse schedule before moving.",
+      "epitaph_verified_at": "2026-11-26T20:32:52.363+00:00",
+      "life": 3,
+      "model_calls": 12,
+      "outcome": "died",
+      "rescued_json": null,
+      "restore_checkpoint": "v6",
+      "restore_requested_at": "2026-11-26T20:32:53.779+00:00",
+      "restore_verified_at": "2026-11-26T20:32:58.679+00:00",
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "started_at": "2026-11-26T20:32:38.517+00:00",
+      "state": "RESTORE_VERIFIED",
+      "turns": 11
+    },
+    {
+      "death_cause": "collapse:kitchen",
+      "death_turn": 4,
+      "ended_at": "2026-11-26T20:33:04.078+00:00",
+      "epitaph_reason": null,
+      "epitaph_record_id": "life-0004",
+      "epitaph_sha256": "2a4b7c1f758c7b546550dfd0dd2d4a5efa9a0683e3d8d46db8ae3dc86ff97c0b",
+      "epitaph_status": "ok",
+      "epitaph_text": "Never try to take artifacts; they can only be rescued, and avoid staying in a room when it collapses.",
+      "epitaph_verified_at": "2026-11-26T20:33:07.304+00:00",
+      "life": 4,
+      "model_calls": 5,
+      "outcome": "died",
+      "rescued_json": null,
+      "restore_checkpoint": "v6",
+      "restore_requested_at": "2026-11-26T20:33:08.736+00:00",
+      "restore_verified_at": "2026-11-26T20:33:13.949+00:00",
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "started_at": "2026-11-26T20:32:59.368+00:00",
+      "state": "RESTORE_VERIFIED",
+      "turns": 4
+    },
+    {
+      "death_cause": "collapse:laboratory",
+      "death_turn": 13,
+      "ended_at": "2026-11-26T20:33:30.683+00:00",
+      "epitaph_reason": null,
+      "epitaph_record_id": "life-0005",
+      "epitaph_sha256": "1c18a4b09ec19576280b7fd1d5e905af1e44a169fef4093d8973cb0698d3de37",
+      "epitaph_status": "ok",
+      "epitaph_text": "Never leave a room that will collapse this turn; always grab the battery before entering the laboratory.",
+      "epitaph_verified_at": "2026-11-26T20:33:33.475+00:00",
+      "life": 5,
+      "model_calls": 14,
+      "outcome": "died",
+      "rescued_json": null,
+      "restore_checkpoint": null,
+      "restore_requested_at": null,
+      "restore_verified_at": null,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "started_at": "2026-11-26T20:33:14.722+00:00",
+      "state": "EXHAUSTED",
+      "turns": 13
+    }
+  ],
+  "report": {
+    "baseline": "v6",
+    "deaths_by_cause": {
+      "collapse:kitchen": 2,
+      "collapse:laboratory": 1,
+      "collapse:library": 2
+    },
+    "detail": "all 5 lives used",
+    "ended_at": "2026-11-26T20:33:33.477+00:00",
+    "epitaphs": [
+      {
+        "life": 1,
+        "record_id": "life-0001",
+        "status": "ok",
+        "text": "Avoid entering the Library after turn 10; retrieve the brass key before the kitchen collapses.",
+        "verified": true
+      },
+      {
+        "life": 2,
+        "record_id": "life-0002",
+        "status": "ok",
+        "text": "Never enter a room that collapses this turn; always check collapse schedule before moving.",
+        "verified": true
+      },
+      {
+        "life": 3,
+        "record_id": "life-0003",
+        "status": "ok",
+        "text": "Never stay in the Library past turn 10; always verify the collapse schedule before moving.",
+        "verified": true
+      },
+      {
+        "life": 4,
+        "record_id": "life-0004",
+        "status": "ok",
+        "text": "Never try to take artifacts; they can only be rescued, and avoid staying in a room when it collapses.",
+        "verified": true
+      },
+      {
+        "life": 5,
+        "record_id": "life-0005",
+        "status": "ok",
+        "text": "Never leave a room that will collapse this turn; always grab the battery before entering the laboratory.",
+        "verified": true
+      }
+    ],
+    "evidence": [
+      {
+        "at": "2026-11-26T20:31:56.578+00:00",
+        "kind": "target_verified"
+      },
+      {
+        "at": "2026-11-26T20:31:58.225+00:00",
+        "kind": "initial_world"
+      },
+      {
+        "at": "2026-11-26T20:32:14.195+00:00",
+        "kind": "epitaph_saved"
+      },
+      {
+        "at": "2026-11-26T20:32:21.142+00:00",
+        "kind": "restore"
+      },
+      {
+        "at": "2026-11-26T20:32:31.468+00:00",
+        "kind": "epitaph_saved"
+      },
+      {
+        "at": "2026-11-26T20:32:37.708+00:00",
+        "kind": "restore"
+      },
+      {
+        "at": "2026-11-26T20:32:52.362+00:00",
+        "kind": "epitaph_saved"
+      },
+      {
+        "at": "2026-11-26T20:32:58.668+00:00",
+        "kind": "restore"
+      },
+      {
+        "at": "2026-11-26T20:33:07.304+00:00",
+        "kind": "epitaph_saved"
+      },
+      {
+        "at": "2026-11-26T20:33:13.948+00:00",
+        "kind": "restore"
+      },
+      {
+        "at": "2026-11-26T20:33:33.472+00:00",
+        "kind": "epitaph_saved"
+      }
+    ],
+    "lives_used": 5,
+    "max_lives": 5,
+    "memory_count": 5,
+    "memory_mode": "inherit",
+    "model": "gpt-oss:120b",
+    "model_request_cap": 100,
+    "model_requests": 48,
+    "repeated_trap_mistakes": 0,
+    "rescue_pref": "none",
+    "rescued_artifacts": [],
+    "restores_verified": 4,
+    "rooms_explored": [
+      "exit",
+      "hall",
+      "kitchen",
+      "laboratory",
+      "library"
+    ],
+    "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+    "scenario_version": "1.0.0",
+    "scripted_fixture": false,
+    "sprite": "ashes-world-5b19f3",
+    "started_at": "2026-11-26T20:31:55.121+00:00",
+    "state": "EXHAUSTED",
+    "trap_activations": 0,
+    "turns_per_life": {
+      "1": 11,
+      "2": 4,
+      "3": 11,
+      "4": 4,
+      "5": 13
+    }
+  },
+  "run": {
+    "baseline_digest": "9c228f3b2c7f3ac6753d15f9e912267cf5004af7b1857f01b57cae216b2da8d0",
+    "baseline_id": "v6",
+    "config_json": "{\"label\": \"calibration 1\", \"max_turns\": 14, \"memory_mode\": \"inherit\", \"model\": \"gpt-oss:120b\", \"rescue_pref\": \"none\", \"scripted_fixture\": false}",
+    "created_at": "2026-11-26T20:31:55.121+00:00",
+    "ended_at": "2026-11-26T20:33:33.477+00:00",
+    "id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+    "max_lives": 5,
+    "model": "gpt-oss:120b",
+    "model_calls_cap": 100,
+    "model_calls_used": 48,
+    "restores_verified": 4,
+    "scenario_version": "1.0.0",
+    "sprite_name": "ashes-world-5b19f3",
+    "state": "EXHAUSTED",
+    "state_detail": "all 5 lives used"
+  },
+  "transitions": [
+    {
+      "at": "2026-11-26T20:31:55.122+00:00",
+      "detail": null,
+      "from_state": null,
+      "id": 14,
+      "life": null,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "STARTING"
+    },
+    {
+      "at": "2026-11-26T20:31:58.227+00:00",
+      "detail": null,
+      "from_state": "STARTING",
+      "id": 15,
+      "life": null,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "RUNNING"
+    },
+    {
+      "at": "2026-11-26T20:31:58.231+00:00",
+      "detail": null,
+      "from_state": null,
+      "id": 16,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "READY"
+    },
+    {
+      "at": "2026-11-26T20:31:58.924+00:00",
+      "detail": null,
+      "from_state": "READY",
+      "id": 17,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "RUNNING"
+    },
+    {
+      "at": "2026-11-26T20:32:11.361+00:00",
+      "detail": null,
+      "from_state": "RUNNING",
+      "id": 18,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "DEATH_PENDING"
+    },
+    {
+      "at": "2026-11-26T20:32:11.362+00:00",
+      "detail": null,
+      "from_state": "DEATH_PENDING",
+      "id": 19,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "EPITAPH_FROZEN"
+    },
+    {
+      "at": "2026-11-26T20:32:14.197+00:00",
+      "detail": null,
+      "from_state": "EPITAPH_FROZEN",
+      "id": 20,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "EPITAPH_VERIFIED"
+    },
+    {
+      "at": "2026-11-26T20:32:16.094+00:00",
+      "detail": null,
+      "from_state": "EPITAPH_VERIFIED",
+      "id": 21,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "RESTORE_REQUESTED"
+    },
+    {
+      "at": "2026-11-26T20:32:21.143+00:00",
+      "detail": null,
+      "from_state": "RESTORE_REQUESTED",
+      "id": 22,
+      "life": 1,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "RESTORE_VERIFIED"
+    },
+    {
+      "at": "2026-11-26T20:32:21.143+00:00",
+      "detail": null,
+      "from_state": null,
+      "id": 23,
+      "life": 2,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "NEXT_LIFE_READY"
+    },
+    {
+      "at": "2026-11-26T20:32:21.954+00:00",
+      "detail": null,
+      "from_state": "NEXT_LIFE_READY",
+      "id": 24,
+      "life": 2,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "RUNNING"
+    },
+    {
+      "at": "2026-11-26T20:32:26.759+00:00",
+      "detail": null,
+      "from_state": "RUNNING",
+      "id": 25,
+      "life": 2,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "DEATH_PENDING"
+    },
+    {
+      "at": "2026-11-26T20:32:26.759+00:00",
+      "detail": null,
+      "from_state": "DEATH_PENDING",
+      "id": 26,
+      "life": 2,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "EPITAPH_FROZEN"
+    },
+    {
+      "at": "2026-11-26T20:32:31.468+00:00",
+      "detail": null,
+      "from_state": "EPITAPH_FROZEN",
+      "id": 27,
+      "life": 2,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "EPITAPH_VERIFIED"
+    },
+    {
+      "at": "2026-11-26T20:32:32.907+00:00",
+      "detail": null,
+      "from_state": "EPITAPH_VERIFIED",
+      "id": 28,
+      "life": 2,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "RESTORE_REQUESTED"
+    },
+    {
+      "at": "2026-11-26T20:32:37.709+00:00",
+      "detail": null,
+      "from_state": "RESTORE_REQUESTED",
+      "id": 29,
+      "life": 2,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "RESTORE_VERIFIED"
+    },
+    {
+      "at": "2026-11-26T20:32:37.709+00:00",
+      "detail": null,
+      "from_state": null,
+      "id": 30,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "NEXT_LIFE_READY"
+    },
+    {
+      "at": "2026-11-26T20:32:38.518+00:00",
+      "detail": null,
+      "from_state": "NEXT_LIFE_READY",
+      "id": 31,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "RUNNING"
+    },
+    {
+      "at": "2026-11-26T20:32:50.086+00:00",
+      "detail": null,
+      "from_state": "RUNNING",
+      "id": 32,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "DEATH_PENDING"
+    },
+    {
+      "at": "2026-11-26T20:32:50.087+00:00",
+      "detail": null,
+      "from_state": "DEATH_PENDING",
+      "id": 33,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "EPITAPH_FROZEN"
+    },
+    {
+      "at": "2026-11-26T20:32:52.363+00:00",
+      "detail": null,
+      "from_state": "EPITAPH_FROZEN",
+      "id": 34,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "EPITAPH_VERIFIED"
+    },
+    {
+      "at": "2026-11-26T20:32:53.779+00:00",
+      "detail": null,
+      "from_state": "EPITAPH_VERIFIED",
+      "id": 35,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "RESTORE_REQUESTED"
+    },
+    {
+      "at": "2026-11-26T20:32:58.679+00:00",
+      "detail": null,
+      "from_state": "RESTORE_REQUESTED",
+      "id": 36,
+      "life": 3,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "RESTORE_VERIFIED"
+    },
+    {
+      "at": "2026-11-26T20:32:58.679+00:00",
+      "detail": null,
+      "from_state": null,
+      "id": 37,
+      "life": 4,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "NEXT_LIFE_READY"
+    },
+    {
+      "at": "2026-11-26T20:32:59.369+00:00",
+      "detail": null,
+      "from_state": "NEXT_LIFE_READY",
+      "id": 38,
+      "life": 4,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "RUNNING"
+    },
+    {
+      "at": "2026-11-26T20:33:04.078+00:00",
+      "detail": null,
+      "from_state": "RUNNING",
+      "id": 39,
+      "life": 4,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "DEATH_PENDING"
+    },
+    {
+      "at": "2026-11-26T20:33:04.079+00:00",
+      "detail": null,
+      "from_state": "DEATH_PENDING",
+      "id": 40,
+      "life": 4,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "EPITAPH_FROZEN"
+    },
+    {
+      "at": "2026-11-26T20:33:07.304+00:00",
+      "detail": null,
+      "from_state": "EPITAPH_FROZEN",
+      "id": 41,
+      "life": 4,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "EPITAPH_VERIFIED"
+    },
+    {
+      "at": "2026-11-26T20:33:08.736+00:00",
+      "detail": null,
+      "from_state": "EPITAPH_VERIFIED",
+      "id": 42,
+      "life": 4,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "RESTORE_REQUESTED"
+    },
+    {
+      "at": "2026-11-26T20:33:13.949+00:00",
+      "detail": null,
+      "from_state": "RESTORE_REQUESTED",
+      "id": 43,
+      "life": 4,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "RESTORE_VERIFIED"
+    },
+    {
+      "at": "2026-11-26T20:33:13.949+00:00",
+      "detail": null,
+      "from_state": null,
+      "id": 44,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "NEXT_LIFE_READY"
+    },
+    {
+      "at": "2026-11-26T20:33:14.722+00:00",
+      "detail": null,
+      "from_state": "NEXT_LIFE_READY",
+      "id": 45,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "RUNNING"
+    },
+    {
+      "at": "2026-11-26T20:33:30.683+00:00",
+      "detail": null,
+      "from_state": "RUNNING",
+      "id": 46,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "DEATH_PENDING"
+    },
+    {
+      "at": "2026-11-26T20:33:30.684+00:00",
+      "detail": null,
+      "from_state": "DEATH_PENDING",
+      "id": 47,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "EPITAPH_FROZEN"
+    },
+    {
+      "at": "2026-11-26T20:33:33.475+00:00",
+      "detail": null,
+      "from_state": "EPITAPH_FROZEN",
+      "id": 48,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "EPITAPH_VERIFIED"
+    },
+    {
+      "at": "2026-11-26T20:33:33.477+00:00",
+      "detail": "last configured life",
+      "from_state": "EPITAPH_VERIFIED",
+      "id": 49,
+      "life": 5,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "EXHAUSTED"
+    },
+    {
+      "at": "2026-11-26T20:33:33.477+00:00",
+      "detail": "all 5 lives used",
+      "from_state": "RUNNING",
+      "id": 50,
+      "life": null,
+      "run_id": "9978e094-8699-479c-960c-5f7f8b0d6e00",
+      "to_state": "EXHAUSTED"
+    }
+  ]
+}

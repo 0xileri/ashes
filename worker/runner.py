@@ -101,7 +101,7 @@ def load_config(path: Path) -> dict:
     cfg.setdefault("dimension", 8)
     cfg.setdefault("read_mode", None)
     cfg.setdefault("model_timeout", 90)
-    cfg.setdefault("num_predict", 400)
+    cfg.setdefault("num_predict", 1024)
     cfg.setdefault("temperature", 0.6)
     cfg.setdefault("think", False)
     return cfg
@@ -111,8 +111,11 @@ def make_model(cfg: dict, budget: Budget, model_override: Optional[str] = None) 
     if not cfg.get("ollama_base"):
         raise GatewayError("not_configured")
     gw = GatewayClient(cfg["ollama_base"], OLLAMA_ROUTES, timeout=float(cfg["model_timeout"]))
-    return ModelClient(gw, model_override or cfg["model"], budget, temperature=float(cfg["temperature"]),
-                       num_predict=int(cfg["num_predict"]), think=cfg.get("think"))
+    model = model_override or cfg["model"]
+    opts = {**{"temperature": cfg["temperature"], "num_predict": cfg["num_predict"], "think": cfg.get("think")},
+            **(cfg.get("model_options") or {}).get(model, {})}
+    return ModelClient(gw, model, budget, temperature=float(opts["temperature"]),
+                       num_predict=int(opts["num_predict"]), think=opts.get("think"))
 
 
 def make_store(cfg: dict, read_mode: Optional[str] = None) -> EpitaphStore:
@@ -429,13 +432,19 @@ def cmd_configure(args, em: Emitter) -> int:
         cfg["pinecone_base"] = bases["pinecone"]
     if args.model:
         cfg["model"] = args.model
+        mo = cfg.setdefault("model_options", {}).setdefault(args.model, {})
+        if args.think is not None:
+            mo["think"] = {"false": False, "true": True}.get(args.think, args.think)
+        if args.num_predict is not None:
+            mo["num_predict"] = int(args.num_predict)
     cfg["index"] = args.index or cfg.get("index", "ashes-memory")
     cfg["dimension"] = int(args.dimension or cfg.get("dimension", 8))
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(cfg, indent=2, sort_keys=True), encoding="utf-8")
     os.chmod(path, 0o600)
     em.emit("configured", providers=sorted(bases), redacted={k: redact(v) for k, v in bases.items()},
-            model=cfg.get("model"), index=cfg["index"], dimension=cfg["dimension"])
+            model=cfg.get("model"), index=cfg["index"], dimension=cfg["dimension"],
+            model_options=cfg.get("model_options", {}))
     return EXIT_OK
 
 
@@ -543,6 +552,8 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument("--model", default=None)
     c.add_argument("--index", default=None)
     c.add_argument("--dimension", type=int, default=None)
+    c.add_argument("--think", choices=["false", "true", "low", "medium", "high"], default=None)
+    c.add_argument("--num-predict", type=int, default=None)
 
     sm = sub.add_parser("smoke-model")
     sm.add_argument("--model", default=None)

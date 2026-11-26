@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASHES — Everything dies. Something remains.</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1 class="wordmark">ASHES</h1>
+    <p class="tagline">Everything dies. Something remains.</p>
+  </div>
+  <dl class="chips" aria-label="Run status">
+    <div class="chip"><dt>Mode</dt><dd id="h-mode">—</dd></div>
+    <div class="chip"><dt>Model</dt><dd id="h-model">—</dd></div>
+    <div class="chip"><dt>Run</dt><dd id="h-state">no run</dd></div>
+    <div class="chip"><dt>Life</dt><dd id="h-life">—</dd></div>
+    <div class="chip"><dt>Turn</dt><dd id="h-turn">—</dd></div>
+    <div class="chip"><dt>World</dt><dd id="h-world">—</dd></div>
+    <div class="chip"><dt>Mission</dt><dd id="h-mission">—</dd></div>
+    <div class="chip"><dt>Rescue</dt><dd id="h-rescue">—</dd></div>
+  </dl>
+</header>
+
+<div id="banner" class="banner" role="status"></div>
+
+<section id="setup" class="panel setup" hidden aria-labelledby="setup-h">
+  <h2 id="setup-h">Owner controls</h2>
+  <form id="setup-form">
+    <label>Model <select id="f-model" required></select></label>
+    <label>Lives <input id="f-lives" type="number" min="1" max="10" value="5"></label>
+    <label>Model-request cap <input id="f-calls" type="number" min="2" max="100" value="100"></label>
+    <label>Memory <select id="f-memory"><option value="inherit">inherit epitaphs</option><option value="control">no-memory control</option></select></label>
+    <label>Rescue preference <select id="f-rescue"><option value="none">none</option><option value="personal">personal artifacts</option><option value="research">research artifacts</option></select></label>
+    <button type="submit" id="b-start">Start experiment</button>
+    <button type="button" id="b-cancel" class="danger">Cancel run</button>
+  </form>
+  <p id="setup-msg" class="muted"></p>
+</section>
+
+<section class="runbar panel">
+  <label>Run <select id="run-select"></select></label>
+  <button type="button" id="b-replay">Replay this run</button>
+  <label>Speed <select id="replay-speed"><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option><option value="8">8×</option></select></label>
+  <span id="phase" class="phase"></span>
+</section>
+
+<main class="grid">
+  <section class="panel map-panel" aria-labelledby="map-h">
+    <h2 id="map-h">The Last House</h2>
+    <svg id="map" viewBox="0 0 760 360" role="img" aria-label="House map with room states"></svg>
+    <ul class="legend">
+      <li><span class="sw intact"></span>intact</li>
+      <li><span class="sw warning"></span>collapses within 2 turns</li>
+      <li><span class="sw collapsed"></span>sealed</li>
+      <li><span class="sw here"></span>agent</li>
+    </ul>
+    <div id="inherited" class="inherited"></div>
+  </section>
+  <section class="panel feed-panel" aria-labelledby="feed-h">
+    <h2 id="feed-h">Live feed <span class="muted small">model choice vs engine outcome</span></h2>
+    <ol id="feed" class="feed" aria-live="polite"></ol>
+  </section>
+</main>
+
+<section class="panel" aria-labelledby="grave-h">
+  <h2 id="grave-h">Graveyard</h2>
+  <div id="graveyard" class="graveyard"><p class="muted">No deaths yet.</p></div>
+</section>
+
+<section id="report" class="panel report" hidden aria-labelledby="report-h">
+  <h2 id="report-h">Survival report</h2>
+  <div id="report-body"></div>
+  <p><a id="report-json" href="#" download="ashes-report.json">Download report JSON</a></p>
+</section>
+
+<div id="overlay" class="overlay" hidden role="dialog" aria-modal="false" aria-labelledby="ov-h">
+  <div class="overlay-card">
+    <h2 id="ov-h">Death and rebirth</h2>
+    <p id="ov-death" class="ov-death"></p>
+    <ol class="steps">
+      <li id="st-save"><span class="mark"></span>Saving last words</li>
+      <li id="st-restore"><span class="mark"></span>Restoring checkpoint</li>
+      <li id="st-verify"><span class="mark"></span>Verifying clean world</li>
+      <li id="st-reborn"><span class="mark"></span>Reborn</li>
+    </ol>
+    <p id="ov-epitaph" class="ov-epitaph"></p>
+  </div>
+</div>
+
+<footer class="foot muted small">
+  Every event shown here came from the engine or the controller of a real run on a Fly.io Sprite. Replays are labelled.
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

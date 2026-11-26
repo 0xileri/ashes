@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+.ashes/
+*.db
+*.db-wal
+*.db-shm
+.sprite
+docs/evidence/*.raw
+.claude/

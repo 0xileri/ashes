@@ -44,7 +44,7 @@ PUBLIC_RUN_FIELDS = ("id", "created_at", "model", "scenario_version", "baseline_
 def public_run(store: Store, orch: Optional[Orchestrator], run: dict) -> dict:
     out = {k: run[k] for k in PUBLIC_RUN_FIELDS}
     cfg = json.loads(run["config_json"])
-    out["config"] = {k: cfg.get(k) for k in ("memory_mode", "rescue_pref", "max_turns", "label")}
+    out["config"] = {k: cfg.get(k) for k in ("memory_mode", "rescue_pref", "max_turns", "label", "scripted_fixture")}
     lives = []
     for l in store.lives(run["id"]):
         d = {k: l[k] for k in PUBLIC_LIFE_FIELDS}

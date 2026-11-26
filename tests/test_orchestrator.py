@@ -68,6 +68,19 @@ class TestLifeCycle(OrchCase):
         self.assertEqual(report["memory_count"], 1)
         self.assertEqual(report["model_requests"], 3 + 7)
 
+    def test_new_run_after_escape_starts_from_fresh_baseline(self):
+        self.make({1: ESCAPE})
+        rid1 = self.start()
+        self.assertEqual(self.store.get_run(rid1)["state"], "ESCAPED")
+        self.assertEqual(self.sim.restores, [])  # escaped agents are not reset automatically
+        self.sim.scripts[1] = DIE_OVEN
+        self.sim.scripts[2] = ESCAPE
+        rid2 = self.start()
+        self.assertEqual(self.sim.restores[0], "v1")  # pre-run baseline reset
+        self.assertEqual(self.store.get_run(rid2)["state"], "ESCAPED")
+        types = [e["type"] for e in self.store.events_after(rid2, 0)]
+        self.assertIn("baseline_reset", types)
+
     def test_T26_life_ceiling_and_no_restore_after_last_death(self):
         self.make({1: DIE_OVEN, 2: DIE_OVEN, 3: DIE_OVEN})
         rid = self.start(max_lives=3)

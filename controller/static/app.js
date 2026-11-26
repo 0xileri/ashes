@@ -127,6 +127,11 @@
       return;
     }
     if (!S.run) { b.textContent = ""; return; }
+    if (S.run.config && S.run.config.scripted_fixture) {
+      b.classList.add("sim");
+      b.textContent = `SCRIPTED INTEGRATION TEST on the real Sprite (fixed replies, no model). Proves death → Pinecone → restore → rebirth. Not an autonomous result.${S.mode === "replay" ? " REPLAY." : ""}`;
+      return;
+    }
     if (S.mode === "replay") {
       b.classList.add("replay");
       b.textContent = `REPLAY of a recorded run (started ${new Date(S.run.created_at).toLocaleString()}) at ${$("replay-speed").value}× speed. Not live. Every event is from the real run.`;
@@ -303,6 +308,9 @@
       case "restore_verified":
         step("st-restore", "done"); step("st-verify", "done"); step("st-reborn", "active");
         feed("infra", "VERIFIED", `World verified clean after restore (${d.seconds}s): fixture hashes match baseline, life sentinel gone, no runner alive.`, null, ev);
+        break;
+      case "baseline_reset":
+        feed("infra", "RESET", `World was not clean before life 1; restoring baseline ${d.checkpoint} first.`, null, ev);
         break;
       case "restore_failed":
         feed("infra", "RESTORE", "Restore could not be verified. Run paused for reconciliation.", null, ev, "illegal");
@@ -495,7 +503,18 @@
     const first = want && runs.some((r) => r.id === want) ? want : runs[0] && runs[0].id;
     if (first) { $("run-select").value = first; await loadRun(first); }
     if (new URLSearchParams(location.search).get("replay") === "1") replay();
-    setInterval(() => { if (S.mode !== "replay") refreshRuns().catch(() => {}); }, 10000);
+    setInterval(async () => {
+      if (S.mode === "replay") return;
+      try {
+        const rs = await refreshRuns();
+        // follow a newly started live run when not already watching one
+        const newest = rs[0];
+        if (newest && newest.id !== S.runId && !TERMINAL.has(newest.state) && S.mode !== "live") {
+          $("run-select").value = newest.id;
+          loadRun(newest.id);
+        }
+      } catch (e) { /* retry next tick */ }
+    }, 4000);
   }
   main().catch((e) => { $("banner").className = "banner done"; $("banner").textContent = `Dashboard failed to load: ${e.message}`; });
 })();

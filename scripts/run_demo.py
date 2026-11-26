@@ -24,13 +24,28 @@ from controller.sprite_client import SpriteCLI
 from controller.store import TERMINAL_RUN_STATES, Store
 
 
+# SCRIPTED INTEGRATION FIXTURE (test only): fixed replies, no model. Proves the real
+# death -> Pinecone -> restore -> verified rebirth path. Never an autonomous result.
+SCRIPTED_FIXTURE = {
+    1: ['{"action":"move","target":"kitchen","reason":"SCRIPTED TEST FIXTURE"}',
+        '{"action":"read","target":"recipe.txt","reason":"SCRIPTED TEST FIXTURE"}',
+        '{"action":"activate","target":"oven.txt","reason":"SCRIPTED TEST FIXTURE: deliberate death"}',
+        "Scripted test: never activate the oven."],
+    2: ['{"action":"move","target":"basement","reason":"SCRIPTED TEST FIXTURE"}',
+        '{"action":"take","target":"brass_key.tag"}', '{"action":"move","target":"hall"}',
+        '{"action":"move","target":"laboratory"}', '{"action":"take","target":"battery.tag"}',
+        '{"action":"rescue","target":"software.artifact"}', '{"action":"move","target":"exit"}',
+        '{"action":"escape","code":"417","reason":"SCRIPTED TEST FIXTURE"}'],
+}
+
+
 def line_for(e: dict) -> str:
     d, t = e["data"], e["type"]
     p = f"[L{e['life']}{' T' + str(e['turn']) if e['turn'] is not None else ''}]"
     if t == "action_selected":
         a = d.get("action", {})
         tgt = a.get("target") or (f"code {a.get('code')}" if a.get("code") else "")
-        return f"{p} MODEL   {a.get('action')} {tgt}" + (f"  — \"{a['reason']}\"" if a.get("reason") else "")
+        return f"{p} MODEL   {a.get('action')} {tgt}" + ("  -- \"%s\"" % a["reason"] if a.get("reason") else "")
     if t == "action_result":
         return f"{p} {'ENGINE ' if d.get('legal') else 'REFUSED'} {d.get('message')}"
     simple = {"room_collapsed": f"COLLAPSE {d.get('room')}", "death": f"DEATH   {d.get('message')}",
@@ -53,7 +68,9 @@ def line_for(e: dict) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", required=True)
+    ap.add_argument("--model", default=None)
+    ap.add_argument("--scripted-fixture", action="store_true",
+                    help="TEST ONLY: run the labelled scripted integration fixture (no model calls)")
     ap.add_argument("--lives", type=int, default=5)
     ap.add_argument("--calls", type=int, default=100)
     ap.add_argument("--memory", choices=["inherit", "control"], default="inherit")
@@ -61,7 +78,12 @@ def main() -> int:
     ap.add_argument("--label", default="")
     a = ap.parse_args()
     local = load_local()
-    if a.model not in (local.get("verified_models") or []):
+    if a.scripted_fixture:
+        a.model, a.lives, a.label = "scripted-test-fixture", 2, "SCRIPTED INTEGRATION TEST"
+    elif not a.model:
+        print("--model is required (or --scripted-fixture)", file=sys.stderr)
+        return 2
+    elif a.model not in (local.get("verified_models") or []):
         print(f"model {a.model!r} has not passed scripts/preflight.py on this Sprite", file=sys.stderr)
         return 2
     try:
@@ -85,7 +107,8 @@ def main() -> int:
         store.create_run = capture
         t = threading.Thread(target=lambda: orch.start_run(
             RunOptions(model=a.model, max_lives=a.lives, model_calls=a.calls, memory_mode=a.memory,
-                       rescue_pref=a.rescue, label=a.label), background=False), daemon=True)
+                       rescue_pref=a.rescue, label=a.label,
+                       scripted=SCRIPTED_FIXTURE if a.scripted_fixture else None), background=False), daemon=True)
         t.start()
         cursor = 0
         try:

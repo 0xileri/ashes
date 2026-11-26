@@ -61,6 +61,8 @@ class TestApp(OrchCase):
         self.assertEqual(st, 400)
         st, body = self.post(f"{base}/api/runs", {"model": "mock-model", "max_lives": 1}, token="tok-123")
         self.assertEqual(st, 201)
+        for t in list(self.orch._threads.values()):  # let the background run finish before teardown
+            t.join(timeout=30)
 
     def test_static_and_bad_paths(self):
         self.make({})

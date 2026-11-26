@@ -58,6 +58,7 @@ class RunOptions:
     memory_mode: str = "inherit"
     rescue_pref: str = "none"
     label: str = ""
+    scripted: Optional[Dict[int, List[str]]] = None  # TEST ONLY: scripted integration fixture per life
 
 
 def sanitize(value, depth=0):
@@ -128,7 +129,7 @@ class Orchestrator:
                 "baseline_digest": self.cfg.baseline_digest, "max_lives": opts.max_lives,
                 "model_calls_cap": opts.model_calls,
                 "config": {"memory_mode": opts.memory_mode, "rescue_pref": opts.rescue_pref, "label": opts.label,
-                           "max_turns": MAX_TURNS, "model": opts.model},
+                           "max_turns": MAX_TURNS, "model": opts.model, "scripted_fixture": bool(opts.scripted)},
             })
         self._cancel[run_id] = False
         if background:
@@ -203,8 +204,23 @@ class Orchestrator:
         report = self.verify_world(run_id, 1, [])
         self.store.add_evidence(run_id, "initial_world", report)
         if not report.get("clean"):
-            self.store.set_run_state(run_id, "INFRA_ERROR", "world is not at the clean baseline before life 1")
-            return
+            # a new run always starts from a fresh baseline (e.g. after a previous escape)
+            cp = self.cfg.baseline_id
+            self.set_phase(run_id, "restoring", life=0)
+            self.cevent(run_id, 0, "baseline_reset", checkpoint=cp, reason="world not clean before life 1")
+            try:
+                self.client.verify_target()
+                self.client.verify_checkpoint(cp, self.cfg.baseline_comment)
+                self.client.restore(cp, expected_cp=cp)
+                self.client.wait_until_ready()
+            except Exception as e:
+                self.store.set_run_state(run_id, "PAUSED_RECONCILIATION", f"pre-run restore of {cp} failed: {str(e)[:200]}")
+                return
+            report = self.verify_world(run_id, 1, [])
+            self.store.add_evidence(run_id, "initial_world_after_reset", report)
+            if not report.get("clean") or self.ensure_no_runner():
+                self.store.set_run_state(run_id, "INFRA_ERROR", "world is not at the clean baseline before life 1")
+                return
         self.store.set_run_state(run_id, "RUNNING")
         self.cevent(run_id, 0, "run_started", model=opts.model, max_lives=opts.max_lives,
                     model_calls_cap=opts.model_calls, memory_mode=opts.memory_mode, rescue_pref=opts.rescue_pref,
@@ -266,6 +282,9 @@ class Orchestrator:
             "--max-calls", str(remaining), "--memory-mode", opts.memory_mode, "--rescue-pref", opts.rescue_pref,
             "--model", opts.model, "--life-tag", row["life_tag"], "--expected-json", json.dumps(expected),
             "--forbidden-tags", ",".join(forbidden))
+        if opts.scripted is not None:
+            replies = opts.scripted.get(life, [])
+            argv += ["--scripted-replies-b64", base64.b64encode(json.dumps(replies).encode()).decode("ascii")]
         self.store.transition_life(run_id, life, "RUNNING", started_at=now())
         self.set_phase(run_id, "life_running", life=life)
 
@@ -334,7 +353,7 @@ class Orchestrator:
 
         if "death" in by_type:
             death = by_type["death"][-1]
-            self.store.transition_life(run_id, life, "DEATH_PENDING", death_cause=death["data"].get("cause"),
+            self.store.transition_life(run_id, life, "DEATH_PENDING", outcome="died", death_cause=death["data"].get("cause"),
                                        death_turn=death.get("turn"), turns=turns, model_calls=calls, ended_at=now())
             cands = by_type.get("epitaph_candidate", [])
             if len(cands) != 1:
@@ -463,6 +482,7 @@ class Orchestrator:
             "run_id": run_id, "state": run["state"], "detail": run["state_detail"], "model": run["model"],
             "scenario_version": run["scenario_version"], "sprite": run["sprite_name"], "baseline": run["baseline_id"],
             "memory_mode": cfg.get("memory_mode"), "rescue_pref": cfg.get("rescue_pref"),
+            "scripted_fixture": bool(cfg.get("scripted_fixture")),
             "lives_used": len([l for l in lives if l["started_at"]]), "max_lives": run["max_lives"],
             "deaths_by_cause": deaths_by_cause, "trap_activations": traps,
             "repeated_trap_mistakes": max(0, traps - 1), "rooms_explored": sorted(rooms),

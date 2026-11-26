@@ -57,6 +57,23 @@ EXIT_WORLD = 13
 EXIT_USAGE = 2
 
 
+class ScriptedReplies:
+    """SCRIPTED INTEGRATION FIXTURE (test only). Replays fixed replies instead of calling a model,
+    so the real Sprite/Pinecone/restore path can be exercised without inference. Never autonomous."""
+
+    model = "scripted-test-fixture"
+
+    def __init__(self, replies: List[str], budget: Budget):
+        self.replies = list(replies)
+        self.budget = budget  # never charged: no model request is made
+        self.last_meta = {}
+
+    def chat(self, messages, gameplay: bool = True) -> str:
+        if not self.replies:
+            raise GatewayError("bad_response", None, "scripted fixture exhausted")
+        return self.replies.pop(0)
+
+
 class Emitter:
     def __init__(self, run_id: str = "", life: int = 0, lease: str = "", out=None):
         self.run_id, self.life, self.lease = run_id, life, lease
@@ -191,7 +208,13 @@ def _play_locked(args, cfg, em, model, store, fs, scenario, budget, report) -> i
     em.emit("memory_loaded", mode=args.memory_mode, record_ids=[record_id(n) for n, _ in expected],
             verified=len(loaded), included_in_prompt=epitaphs is not None)
 
+    scripted = bool(getattr(args, "scripted_replies_b64", None))
     try:
+        if model is None and scripted:
+            replies = json.loads(base64.b64decode(args.scripted_replies_b64).decode("utf-8"))
+            if not isinstance(replies, list) or not all(isinstance(r, str) for r in replies):
+                raise ValueError("scripted replies must be a list of strings")
+            model = ScriptedReplies(replies, budget)
         model = model or make_model(cfg, budget, args.model)
     except GatewayError as e:
         em.emit("infra_error", kind="model_not_configured")
@@ -204,7 +227,8 @@ def _play_locked(args, cfg, em, model, store, fs, scenario, budget, report) -> i
     turns: List[prompts.TurnRecord] = []
     fs.write_state_file("life.json", {"life": args.life, "state": state.to_dict()})
     em.emit("life_started", turn=0, room=state.room, observation=observe(scenario, state),
-            inherited=len(loaded), memory_mode=args.memory_mode, model=model.model)
+            inherited=len(loaded), memory_mode=args.memory_mode, model=model.model,
+            scripted_fixture=isinstance(model, ScriptedReplies))
 
     audited = False
     room_ids = scenario.rooms
@@ -546,6 +570,8 @@ def build_parser() -> argparse.ArgumentParser:
             sp.add_argument("--model", default=None)
             sp.add_argument("--life-tag", required=True)
             sp.add_argument("--forbidden-tags", default="")
+            sp.add_argument("--scripted-replies-b64", default=None,
+                            help="TEST ONLY: scripted integration fixture instead of a model")
         if name == "save-epitaph":
             sp.add_argument("--status", choices=["ok", "empty"], required=True)
             sp.add_argument("--text-b64", default="")

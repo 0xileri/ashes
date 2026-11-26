@@ -1,5 +1,26 @@
 # ASHES demo plan (60–90 s)
 
+## Chosen approach: labelled REPLAY of autonomous run `0c01993d`
+
+1. Start the read-only dashboard: `python -m controller.app --public` (it never writes run state).
+2. Open, in a 1280×720 (or 1920×1080) browser window:
+   `http://127.0.0.1:8080/?run=0c01993d-5825-4f5e-b0eb-707cac0db290&replay=1&speed=1.5&present=1`
+   `present=1` hides the run picker. The sticky banner keeps saying **"REPLAY of a recorded run … at 1.5× speed. Not live."** throughout. Reload the page to restart the replay.
+3. Record the window. Do not crop out the REPLAY banner.
+
+### Timeline at 1.5× (computed from the real event log) with voice-over
+
+| t | On screen | Voice-over (facts from the run only) |
+|---|---|---|
+| 0–9 s | Life 1 starts; first moves | "I built an AI that dies when its computer dies. This house lives on a Fly.io Sprite; its rooms are real folders that get sealed away as turns pass." |
+| 9–28 s | Kitchen, bedroom, basement, library, laboratory seal one by one | "Every move is the model's own choice, gpt-oss through the Ollama connector. The engine decides what happens. In life one it finds the battery and pieces together the door code, but never finds the key." |
+| 28–36 s | DEATH at the exit; LAST WORDS; PINECONE saved and verified | "It dies at the door. Before the world resets it may keep one sentence. That sentence goes to Pinecone through the Sprites connector, and is read back to verify it." |
+| 37–42 s | Overlay: restoring checkpoint v13 → verifying clean world | "Then the whole Sprite is restored to a clean checkpoint, and every trace of that life is checked to be gone." |
+| 42–59 s | Life 2 wakes "knowing only" that line; basement → brass key → laboratory → exit | "Life two is a new process and a new model session. All it knows is one sentence. Half of it is wrong (the key was never in the bedroom), but the code was right." |
+| 59–63 s | ESCAPE, turn 10 | "It finds the key and walks out on turn ten." |
+| 63 s+ | Graveyard + survival report | "Real restores, real connectors, one sentence. This is ASHES." Show github.com/0xileri/ashes |
+
+
 Recorded from a **genuine run**. Cuts only compress waiting time and keep cause and effect; anything sped up is labelled time-lapse, and any replay is labelled REPLAY (the dashboard does this automatically). No staged dialogue, no edited memories, no hardcoded routes. If no autonomous death or escape happens in the recorded run, show the true outcome. The labelled scripted integration test (`docs/evidence/runs/6026bcda-….md`) may appear only as technical evidence of restore, never edited into an autonomous trajectory.
 
 ## Setup for recording

@@ -335,9 +335,10 @@
         if (d.state === "EXHAUSTED") { step("st-restore", ""); $("st-restore").lastChild.textContent = "No rebirth: every life is spent"; }
         break;
       default:
-        return; // worker_started, life_finished, world_verified: not shown
+        return false; // worker_started, life_finished, world_verified: not shown
     }
     renderMap(animateRoom); renderHeader(); renderGraveyard(); renderInherited();
+    return true;
   }
   function phaseText(p) {
     return ({ verifying_target: "verifying Sprite and checkpoint identity…", life_running: "agent is thinking / acting…",
@@ -446,16 +447,22 @@
     S.mode = "replay"; banner(); renderHeader();
     for (const ev of all) {
       if (token !== S.replayToken) return;
-      apply(ev, true);
+      const shown = apply(ev, true);
       S.cursor = ev.event_id;
+      if (!shown) continue; // events with nothing on screen take no time
       const speed = Number($("replay-speed").value) || 1;
-      const base = { action_result: 1100, room_collapsed: 1300, death: 2400, restore_verified: 1800, epitaph_candidate: 2200,
-        life_started: 1500, escape: 3000 }[ev.type] ?? 450;
-      await sleep(base / speed);
+      await sleep((REPLAY_PACE[ev.type] ?? 450) / speed);
     }
     if (token !== S.replayToken) return;
-    S.mode = "done"; banner(); renderHeader(); loadReport();
+    S.mode = "done"; banner(); renderHeader();
+    await loadReport();
+    if (PRESENT) $("report").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
+  // replay pacing (ms at 1x): key beats are held long enough to read on video
+  const REPLAY_PACE = { action_selected: 600, action_result: 1200, room_collapsed: 1500, death: 3500,
+    epitaph_candidate: 4500, epitaph_frozen: 1200, epitaph_saved: 2000, restore_started: 2000, phase: 600,
+    restore_verified: 2500, life_started: 3000, memory_loaded: 1200, context_audit: 1000, escape: 4500,
+    run_finished: 1500 };
 
   // ---------- operator controls ----------
   async function op(path, body) {
@@ -490,7 +497,13 @@
     });
   }
 
+  const PARAMS = new URLSearchParams(location.search);
+  const PRESENT = PARAMS.get("present") === "1";
+
   async function main() {
+    if (PRESENT) document.body.classList.add("present");
+    const sp = PARAMS.get("speed");
+    if (sp && [...$("replay-speed").options].some((o) => o.value === sp)) $("replay-speed").value = sp;
     buildMap();
     S.view = freshView(); renderMap(); renderHeader();
     S.config = await getJSON("/api/config");
@@ -499,10 +512,10 @@
     $("run-select").addEventListener("change", (e) => loadRun(e.target.value));
     $("b-replay").addEventListener("click", replay);
     $("replay-speed").addEventListener("change", banner);
-    const want = new URLSearchParams(location.search).get("run");
+    const want = PARAMS.get("run");
     const first = want && runs.some((r) => r.id === want) ? want : runs[0] && runs[0].id;
     if (first) { $("run-select").value = first; await loadRun(first); }
-    if (new URLSearchParams(location.search).get("replay") === "1") replay();
+    if (PARAMS.get("replay") === "1") replay();
     setInterval(async () => {
       if (S.mode === "replay") return;
       try {

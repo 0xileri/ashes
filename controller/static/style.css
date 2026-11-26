@@ -131,3 +131,9 @@ button.danger { border-color: #6b2326; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* presentation mode (?present=1): clean frame for recording; the REPLAY/LIVE banner always stays */
+body.present .runbar, body.present .setup { display: none !important; }
+body.present .feed { max-height: 520px; }
+/* the LIVE / REPLAY / SIMULATION / SCRIPTED label stays on screen while scrolling */
+.banner { position: sticky; top: 0; z-index: 20; }

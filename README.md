@@ -8,6 +8,25 @@ Can an agent learn to escape using nothing but its own last words?
 
 > Status: see [BUILD_STATUS.md](BUILD_STATUS.md) for exactly what has been executed and verified. Demo link, screenshot and autonomous-run results are added only after a genuine run.
 
+## What actually happened (real runs, 26 Nov 2026)
+
+All runs used `gpt-oss:120b` via the Ollama Cloud connector, on Sprite `ashes-world-*`. Every death was followed by a real `sprite restore` and a verified-clean world. Full sanitized logs are in [`docs/evidence/runs/`](docs/evidence/runs/).
+
+| Run | Setting | Outcome |
+|---|---|---|
+| [`0c01993d`](docs/evidence/runs/0c01993d-5825-4f5e-b0eb-707cac0db290.md) | reasoning `medium` | **Escaped on life 2, turn 10.** 25 model requests, 1 verified restore |
+| [`9978e094`](docs/evidence/runs/9978e094-8699-479c-960c-5f7f8b0d6e00.md) | reasoning `low` | Exhausted: 5 deaths (2× kitchen collapse, 2× library collapse, 1× laboratory collapse), 4 verified restores, 48 requests |
+| [`6894a8d5`](docs/evidence/runs/6894a8d5-5b60-4aae-a747-5b5c6414cd46.md) | reasoning `low` | Interrupted after life 2 by a controller display bug (now fixed); reconciled read-only, not resumed |
+
+The escape, in the agent's own words:
+
+- **Life 1** read the laboratory panel (brass key only, final digit 7) and the library catalog (code begins 4‑1), but never searched the basement. On turn 14 it stood at the door: *"you have no key for the key slot; the battery socket is powered; the keypad accepts the code."* The Exit collapsed. Its last words: **"Take brass key from bedroom before it collapses; use battery and code 4‑1‑7 at exit."** The code was right; the key's location was wrong.
+- **Life 2** woke as a new process and a new model session, after a verified restore, knowing only that sentence. It went to the basement, took the brass key, took the battery and escaped with 417 on turn 10.
+
+One run is an anecdote, not a benchmark, and the model's weights never changed. What carried over was one sentence.
+
+A separate **scripted integration test** ([`6026bcda`](docs/evidence/runs/6026bcda-d71f-473f-bfd7-b97ff81053d9.md), fixed replies, no model) is kept as technical evidence of the restore path. It is not an autonomous result.
+
 ## How a life works
 
 ```mermaid

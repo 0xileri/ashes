@@ -22,9 +22,11 @@ Recorded from a **genuine run**. Cuts only compress waiting time and keep cause 
 
 **Opening narration:** "I gave an AI a computer that slowly destroys itself. Every time it dies, I restore the entire computer. It gets to save just one sentence before each death. Can it learn to escape using nothing but its own last words?"
 
-## Results to quote (fill only from the recorded run's exported evidence)
+## Results to quote (from exported evidence only)
 
-- Run ID / export: `docs/evidence/runs/<run_id>.md`
-- Outcome: _TBD from real run_
-- Lives used, deaths by cause, epitaphs (verbatim): _TBD_
-- Verified restores, model requests: _TBD_
+Best candidate so far: autonomous run `0c01993d` (`docs/evidence/runs/0c01993d-5825-4f5e-b0eb-707cac0db290.md`). It can be shown as a **labelled REPLAY** (dashboard → select the run → Replay; the banner says REPLAY), or a new live run can be recorded. A new run's outcome is not guaranteed; show whatever actually happens.
+
+- Life 1: died turn 14, Exit collapsed with no key. Last words (verbatim): "Take brass key from bedroom before it collapses; use battery and code 4‑1‑7 at exit."
+- Restore of baseline v13 verified clean; life 2 read exactly that record (`life-0001`) by ID; context audit: 0 of 1 earlier-life tags present.
+- Life 2: basement → brass key → laboratory → battery → exit → escape with 417 on turn 10.
+- 25 model requests; 1 verified restore; ~85 s end to end.

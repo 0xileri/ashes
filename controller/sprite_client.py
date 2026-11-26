@@ -170,8 +170,10 @@ class SpriteCLI:
         info = self.checkpoint_info(cp)
         if cp not in info:
             raise TargetRefused(f"checkpoint {cp} not reported by sprite {self.name}")
-        if expected_comment and expected_comment not in info:
-            raise TargetRefused(f"checkpoint {cp} comment does not match {expected_comment!r}")
+        if expected_comment:
+            m = re.search(r"(?im)^\s*Comment:\s*(.+?)\s*$", info)
+            if not m or m.group(1) != expected_comment:
+                raise TargetRefused(f"checkpoint {cp} comment does not exactly match {expected_comment!r}")
         return {"checkpoint": cp, "comment_ok": bool(expected_comment), "info_excerpt": info.strip()[:400]}
 
     def restore(self, cp: str, expected_cp: str, timeout: float = 300.0) -> ExecResult:

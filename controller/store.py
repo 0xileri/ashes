@@ -268,6 +268,17 @@ class Store:
             except sqlite3.IntegrityError:
                 return None  # duplicate (retry / replay) - ignored
 
+    def add_controller_event(self, run_id: str, life: int, type_: str, turn: Optional[int], payload: dict) -> int:
+        """Allocate the controller sequence number and insert in ONE transaction (no lost events
+        when the run thread and an HTTP/cancel thread emit at the same moment)."""
+        with self.tx() as c:
+            seq = c.execute("SELECT COALESCE(MAX(seq), 0) + 1 FROM events WHERE run_id=? AND source='controller'",
+                            (run_id,)).fetchone()[0]
+            cur = c.execute("""INSERT INTO events (run_id, life, source, seq, type, turn, payload_json, at)
+                               VALUES (?,?,?,?,?,?,?,?)""",
+                            (run_id, life, "controller", seq, type_, turn, json.dumps(payload, sort_keys=True), now()))
+            return cur.lastrowid
+
     def next_controller_seq(self, run_id: str) -> int:
         rows = self.q("SELECT COALESCE(MAX(seq), 0) FROM events WHERE run_id=? AND source='controller'", (run_id,))
         return int(rows[0][0]) + 1

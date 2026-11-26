@@ -473,7 +473,8 @@ def cmd_smoke_memory(args, cfg, em: Emitter) -> int:
     from .memory import EpitaphStore as ES
     cfgp = Path(args.config)
     try:
-        gw = GatewayClient(cfg["pinecone_base"], pinecone_routes(cfg["index"]), timeout=30.0)
+        gw = GatewayClient(cfg["pinecone_base"], pinecone_routes(cfg["index"], allow_create=args.create_index),
+                           timeout=30.0)
     except (KeyError, ValueError):
         em.emit("smoke_memory", ok=False, stage="config")
         return EXIT_INFRA
@@ -603,10 +604,14 @@ def main(argv=None) -> int:
     if hasattr(args, "expected_json"):
         try:
             args.expected = json.loads(args.expected_json)
-            assert isinstance(args.expected, list)
+            if not isinstance(args.expected, list):
+                raise ValueError("expected must be a list")
             for e in args.expected:
-                assert set(e) == {"life", "sha256"} and isinstance(e["life"], int) and re.fullmatch(r"[0-9a-f]{64}", e["sha256"])
-        except (ValueError, AssertionError, TypeError):
+                if not (isinstance(e, dict) and set(e) == {"life", "sha256"} and isinstance(e["life"], int)
+                        and not isinstance(e["life"], bool) and e["life"] >= 1
+                        and isinstance(e["sha256"], str) and re.fullmatch(r"[0-9a-f]{64}", e["sha256"])):
+                    raise ValueError("bad expected record")
+        except (ValueError, TypeError):
             print("bad expected-json", file=sys.stderr)
             return EXIT_USAGE
     if getattr(args, "lease", None) is not None and not TOKEN_RE.match(args.lease):

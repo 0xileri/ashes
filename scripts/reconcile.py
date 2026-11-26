@@ -68,9 +68,8 @@ def main() -> int:
             with store.tx() as c:
                 c.execute("UPDATE runs SET state_detail=?, ended_at=COALESCE(ended_at, ?) WHERE id=?",
                           (detail, now(), a.run_id))
-            seq = store.next_controller_seq(a.run_id)
-            store.add_event(a.run_id, 0, "controller", seq, "run_finished", None,
-                            {"state": "PAUSED_RECONCILIATION", "detail": detail})
+            store.add_controller_event(a.run_id, 0, "run_finished", None,
+                                       {"state": "PAUSED_RECONCILIATION", "detail": detail})
             print(detail)
         return 0
     finally:

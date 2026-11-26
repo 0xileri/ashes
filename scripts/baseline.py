@@ -14,7 +14,7 @@ from common import APP_DIR, CONFIG_PATH, WORLD_DIR, Evidence, events, load_local
 
 from controller.sprite_client import SpriteCLI
 
-COMMENT = "ashes-baseline"
+COMMENT_PREFIX = "ashes-baseline"
 
 
 def main() -> int:
@@ -40,13 +40,15 @@ def main() -> int:
     if not a.confirm:
         print("world is clean. Re-run with --confirm to create the baseline checkpoint.")
         return 0
-    cp = cli.checkpoint_create(COMMENT)
+    import secrets
+    comment = f"{COMMENT_PREFIX} {vs[-1]['data']['fixture_digest'][:8]}-{secrets.token_hex(3)}"
+    cp = cli.checkpoint_create(comment)
     ev.step("Create baseline checkpoint", ["sprite", "checkpoint", "create", "-s", local["sprite_name"],
-                                           "--comment", COMMENT], note=f"checkpoint id: {cp}")
+                                           "--comment", comment], note=f"checkpoint id: {cp}")
     info = cli.checkpoint_info(cp)
     ev.step("Checkpoint info", ["sprite", "checkpoint", "info", cp], note="```text\n" + info.strip() + "\n```")
     ev.step("Checkpoint list", ["sprite", "checkpoint", "list"], note="```text\n" + cli.checkpoint_list().strip() + "\n```")
-    local.update({"baseline_id": cp, "baseline_comment": COMMENT, "fixture_digest": vs[-1]["data"]["fixture_digest"]})
+    local.update({"baseline_id": cp, "baseline_comment": comment, "fixture_digest": vs[-1]["data"]["fixture_digest"]})
     save_local(local)
     print(f"baseline {cp} recorded; evidence: {ev.path}")
     return 0

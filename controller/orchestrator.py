@@ -92,8 +92,7 @@ class Orchestrator:
 
     # ---- controller events ---------------------------------------------------------------
     def cevent(self, run_id: str, life: int, type_: str, turn: Optional[int] = None, **data) -> None:
-        seq = self.store.next_controller_seq(run_id)
-        self.store.add_event(run_id, life, "controller", seq, type_, turn, sanitize(data))
+        self.store.add_controller_event(run_id, life, type_, turn, sanitize(data))
 
     def set_phase(self, run_id: str, phase: str, **extra) -> None:
         self.live[run_id] = {"phase": phase, "since": now(), **extra}

@@ -31,16 +31,16 @@ A separate **scripted integration test** ([`6026bcda`](docs/evidence/runs/6026bc
 
 ```mermaid
 flowchart LR
-  O[Owner] --> C[Controller + SQLite ledger<br/>(laptop, outside the reset target)]
-  V[Spectator browser] -->|read-only| C
-  C -->|sprite exec / checkpoint / restore| F[Fly Sprite control plane]
-  subgraph S[Dedicated world Sprite: ashes-world-*]
-    R[Trusted runner] --> G[Deterministic engine] --> W[World files]
+  O["Owner"] --> C["Controller + SQLite ledger<br/>laptop, outside the reset target"]
+  V["Spectator browser"] -->|"read-only"| C
+  C -->|"sprite exec / checkpoint / restore"| F["Fly Sprite control plane"]
+  subgraph S["Dedicated world Sprite: ashes-world-*"]
+    R["Trusted runner"] --> G["Deterministic engine"] --> W["World files"]
   end
   F --> S
-  R -->|Sprites gateway| M[Ollama Cloud connector]
-  R -->|Sprites gateway| P[Pinecone connector<br/>one epitaph per death]
-  R -->|validated NDJSON events| C
+  R -->|"Sprites gateway"| M["Ollama Cloud connector"]
+  R -->|"Sprites gateway"| P["Pinecone connector<br/>one epitaph per death"]
+  R -->|"validated NDJSON events"| C
 ```
 
 1. The controller verifies the exact Sprite and baseline checkpoint, then starts one runner process for the life.
@@ -92,7 +92,8 @@ Python standard library only; nothing to `pip install`.
 ```bash
 sprite login                                   # pick your org
 python scripts/provision.py --org <org> --create    # creates ashes-world-xxxxxx, installs worker, builds + verifies world
-python scripts/preflight.py --model <model> --create-index   # Gate 0: real inference + Pinecone write/exact read, from inside the Sprite
+python scripts/preflight.py --model gpt-oss:120b --think medium --num-predict 2048 --create-index
+                                               # Gate 0: real inference + Pinecone write/exact read, from inside the Sprite
 python scripts/baseline.py --confirm           # clean baseline checkpoint (refuses if world not clean)
 python scripts/smoke_restore.py                # Gate 1: sentinel + dirty world + epitaph -> restore -> verified clean + epitaph survives
 ```
@@ -104,7 +105,7 @@ Private settings (sprite name, org, checkpoint ID, verified models) live in `.as
 Terminal (holds the controller lock, prints a live log and a final report):
 
 ```bash
-python scripts/run_demo.py --model <verified-model> --lives 5 --calls 100 --memory inherit --rescue research
+python scripts/run_demo.py --model gpt-oss:120b --lives 5 --calls 100 --memory inherit --rescue none
 python -m controller.app --public              # optional read-only dashboard on http://127.0.0.1:8080
 ```
 

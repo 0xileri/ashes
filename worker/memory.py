@@ -22,19 +22,22 @@ NAMESPACE_RE = re.compile(r"^ashes-[a-z0-9-]{4,64}$")
 RECORD_ID_RE = re.compile(r"^life-[0-9]{4}$")
 
 
-def pinecone_routes(index: str):
+def pinecone_routes(index: str, allow_create: bool = False):
+    """Route allowlist. Index creation is only allowed for the owner-approved smoke test,
+    never on the agent's runtime path."""
     if not re.fullmatch(INDEX_NAME_RE, index):
         raise ValueError("bad index name")
     i = re.escape(index)
-    return [
-        ("GET", re.compile(r"/indexes")),
-        ("POST", re.compile(r"/indexes")),
+    routes = [
         ("GET", re.compile(rf"/indexes/{i}")),
         ("POST", re.compile(rf"/indexes/{i}/vectors/upsert")),
         ("POST", re.compile(rf"/indexes/{i}/query")),
         ("GET", re.compile(rf"/indexes/{i}/vectors/fetch")),
         ("POST", re.compile(rf"/indexes/{i}/describe_index_stats")),
     ]
+    if allow_create:
+        routes.append(("POST", re.compile(r"/indexes")))
+    return routes
 
 
 class MemoryError_(RuntimeError):
@@ -136,6 +139,8 @@ class EpitaphStore:
         for vid, v in (data.get("vectors") or {}).items():
             if not isinstance(v, dict) or v.get("id", vid) != vid:
                 raise MemoryVerificationError("malformed fetched vector")
+            if isinstance(v.get("values"), list) and v["values"] and len(v["values"]) != self.dimension:
+                raise MemoryVerificationError("fetched vector has the wrong dimension")
             out[vid] = v.get("metadata") or {}
         return out
 

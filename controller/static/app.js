@@ -87,7 +87,9 @@
       r.g.classList.toggle("collapsed", sealed);
       r.g.classList.toggle("warning", warning);
       r.g.classList.toggle("here", id === v.room && v.life > 0);
-      r.sub.textContent = sealed ? "SEALED" : warning ? `WARNING · falls T${due}` : `falls after T${due}`;
+      const out = v.escaped && id === v.room;
+      r.g.classList.toggle("escaped", out);
+      r.sub.textContent = out ? "ESCAPED" : sealed ? "SEALED" : warning ? `WARNING · falls T${due}` : `falls after T${due}`;
       r.title.textContent = `${NAMES[id]}: ${sealed ? "sealed" : `collapses at end of turn ${due}`}`;
       if (animateRoom === id) {
         r.g.classList.remove("collapsing"); void r.g.getBBox(); r.g.classList.add("collapsing");
@@ -147,6 +149,7 @@
   // ---------- feed ----------
   function feed(tag, tagText, text, extra, ev, cls) {
     const li = el("li");
+    li.dataset.kind = tagText === "LAST WORDS" ? "words" : tag; // key beats are tinted (see style.css)
     const when = el("span", "when", ev ? `L${ev.life || "-"} ${ev.turn != null ? "T" + ev.turn : ""}` : "");
     when.title = ev ? fmtTime(ev.at) : "";
     const body = el("span", cls || "");
@@ -186,6 +189,31 @@
   }
   function step(id, state) { const n = $(id); if (n) n.className = state; }
 
+  // escape card: the counterpart of the death overlay, built only from the escape event and
+  // the epitaphs this run actually recorded before it
+  let escapeHideTimer = null;
+  function escapeCard(open, ev) {
+    clearTimeout(escapeHideTimer);
+    $("escape-card").hidden = !open;
+    if (!open || !ev) return;
+    const d = ev.data || {};
+    $("esc-line").textContent = `Life ${ev.life} opened the door on turn ${ev.turn}.`;
+    const mem = $("esc-memory");
+    mem.textContent = "";
+    const prior = Object.values(S.graves).filter((x) => x.life < ev.life && !x.escaped).sort((a, b) => a.life - b.life);
+    if (S.view.memoryMode === "control") {
+      mem.appendChild(el("span", "lbl", "No-memory control: it was given no earlier words."));
+    } else if (!prior.length) {
+      mem.appendChild(el("span", "lbl", "First life: it had no inherited words."));
+    } else {
+      mem.appendChild(el("span", "lbl", prior.length === 1 ? "All it inherited was one sentence:" : `All it inherited were ${prior.length} epitaphs:`));
+      for (const x of prior) mem.appendChild(el("q", "", x.status === "ok" && x.text ? x.text : "(no words)"));
+    }
+    const r = (d.rescued || []).map((x) => x.id).join(", ");
+    $("esc-rescue").textContent = r ? `Rescued: ${r}` : "Rescued nothing.";
+    if (S.mode !== "replay") escapeHideTimer = setTimeout(() => escapeCard(false), 15000);
+  }
+
   // ---------- graveyard ----------
   function grave(life) { return (S.graves[life] ||= { life, cause: null, turn: null, text: null, status: null, verified: false, escaped: false }); }
   function renderGraveyard() {
@@ -218,12 +246,20 @@
       box.appendChild(el("span", "muted", `Life ${v.life}: no-memory control. ${prior.length} epitaph(s) recorded but withheld from the model.`));
       return;
     }
+    box.classList.toggle("has-words", prior.length > 0);
     if (!prior.length) { box.appendChild(el("span", "muted", `Life ${v.life} woke with no inherited words.`)); return; }
-    box.appendChild(el("span", "muted", `Life ${v.life} woke knowing only: `));
-    prior.forEach((x, i) => {
-      if (i) box.appendChild(document.createTextNode(" · "));
-      box.appendChild(el("q", "", x.status === "ok" && x.text ? x.text : "(no words)"));
-    });
+    box.appendChild(el("span", "lbl", `Life ${v.life} woke knowing only`));
+    for (const x of prior) {
+      const line = el("div", "line");
+      line.appendChild(el("span", "who", `life ${x.life}`));
+      line.appendChild(el("q", "", x.status === "ok" && x.text ? x.text : "(no words)"));
+      box.appendChild(line);
+    }
+    // a short highlight when a new life starts carrying words (not on every event)
+    if (box.dataset.life !== String(v.life)) {
+      box.dataset.life = String(v.life);
+      box.classList.remove("fresh"); void box.offsetWidth; box.classList.add("fresh");
+    }
   }
 
   // ---------- event application ----------
@@ -320,6 +356,7 @@
         const g = grave(ev.life); g.escaped = true; g.turn = ev.turn;
         const r = (d.rescued || []).map((x) => x.id).join(", ");
         feed("escape", "ESCAPE", `The door opens. Life ${ev.life} escaped on turn ${ev.turn}.`, r ? `Rescued: ${r}` : "Rescued nothing.", ev);
+        if (animate) escapeCard(true, ev);
         break;
       }
       case "budget_exhausted": feed("infra", "BUDGET", `Model request ceiling reached (${d.calls_used} used).`, null, ev); break;
@@ -379,7 +416,8 @@
   // ---------- data flow ----------
   function resetDisplay() {
     S.view = freshView(); S.graves = {}; S.cursor = 0; S.finished = false;
-    $("feed").textContent = ""; $("report").hidden = true; overlay(false); $("phase").textContent = "";
+    $("feed").textContent = ""; $("report").hidden = true; overlay(false); escapeCard(false); $("phase").textContent = "";
+    delete $("inherited").dataset.life;
     renderMap(); renderHeader(); renderGraveyard(); renderInherited();
   }
   async function refreshRuns() {
@@ -455,13 +493,14 @@
     }
     if (token !== S.replayToken) return;
     S.mode = "done"; banner(); renderHeader();
+    escapeCard(false); // it would cover the report
     await loadReport();
     if (PRESENT) $("report").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
   // replay pacing (ms at 1x): key beats are held long enough to read on video
   const REPLAY_PACE = { action_selected: 600, action_result: 1200, room_collapsed: 1500, death: 3500,
     epitaph_candidate: 4500, epitaph_frozen: 1200, epitaph_saved: 2000, restore_started: 2000, phase: 600,
-    restore_verified: 2500, life_started: 3000, memory_loaded: 1200, context_audit: 1000, escape: 4500,
+    restore_verified: 2500, life_started: 3000, memory_loaded: 1200, context_audit: 1000, escape: 6000,
     run_finished: 1500 };
 
   // ---------- operator controls ----------

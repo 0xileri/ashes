@@ -1,12 +1,18 @@
 """ASHES controller HTTP server: spectator dashboard, read-only API and operator controls.
 
     python -m controller.app [--port 8080] [--public]
+    python -m controller.app --archive --db .ashes/gallery.db [--host 127.0.0.1] [--port 8080]
 
 Standard library only (ThreadingHTTPServer). Binds 127.0.0.1 by default. Read-only
 endpoints return sanitized state. Operator endpoints (start/cancel) need the per-process
 operator token in the `X-Ashes-Operator` header; the token is printed at startup as a
 URL fragment (`#op=...`), which browsers never send to the server. `--public` disables
 operator endpoints entirely.
+
+`--archive` serves a gallery database built by scripts/import_runs.py as a public,
+read-only archive of recorded runs: it implies `--public`, never reads .ashes/local.json,
+never constructs an orchestrator or touches a Sprite, has no operator token, and refuses
+the live ledger .ashes/ashes.db.
 """
 from __future__ import annotations
 
@@ -29,7 +35,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from controller.orchestrator import ControllerConfig, Orchestrator, RunOptions  # noqa: E402
-from controller.store import Store, TransitionError  # noqa: E402
+from controller.store import Store, TransitionError, is_live_ledger  # noqa: E402
 
 STATIC = Path(__file__).resolve().parent / "static"
 RUN_ID_RE = re.compile(r"^[0-9a-f-]{36}$")
@@ -217,7 +223,7 @@ def make_server(store: Store, orch: Optional[Orchestrator], host: str, port: int
     return ThreadingHTTPServer((host, port), handler)
 
 
-def main(argv=None) -> int:
+def parse_args(argv=None) -> argparse.Namespace:
     ap = argparse.ArgumentParser()
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=int(os.environ.get("ASHES_CONTROLLER_PORT", "8080")))
@@ -225,19 +231,38 @@ def main(argv=None) -> int:
     ap.add_argument("--public", action="store_true", help="read-only: no operator endpoints")
     ap.add_argument("--simulated", action="store_true",
                     help="TEST ONLY: serve a local-simulator database read-only with a 'not a real run' banner")
+    ap.add_argument("--archive", action="store_true",
+                    help="public read-only archive of recorded runs from a gallery database built by "
+                         "scripts/import_runs.py (implies --public; no operator, no Sprite access)")
     a = ap.parse_args(argv)
-    if a.simulated:
+    if a.archive and a.simulated:
+        ap.error("--archive serves real recorded runs; it cannot be combined with --simulated")
+    if a.simulated or a.archive:
         a.public = True
+    if a.archive:
+        if is_live_ledger(a.db):
+            ap.error("--archive refuses the live controller ledger .ashes/ashes.db; build a gallery database with "
+                     "scripts/import_runs.py and pass it with --db")
+        if not Path(a.db).is_file():
+            ap.error(f"--archive needs an existing gallery database; build it with: "
+                     f"python scripts/import_runs.py --db {a.db}")
+    return a
 
-    from controller.sprite_client import SpriteCLI
+
+def build_app(a: argparse.Namespace):
+    """Open the store and, only in operator mode, the orchestrator. Returns
+    (store, orch, app_config, token, lock); the lock must be held while serving."""
     store = Store(Path(a.db))
     orch = None
-    local_path = ROOT / ".ashes" / "local.json"
-    local = json.loads(local_path.read_text(encoding="utf-8")) if local_path.exists() else {}
-    models = local.get("verified_models") or []
     lock = None
+    models = []
+    if not a.archive:  # the archive never reads the world Sprite's private config
+        local_path = ROOT / ".ashes" / "local.json"
+        local = json.loads(local_path.read_text(encoding="utf-8")) if local_path.exists() else {}
+        models = local.get("verified_models") or []
     if not a.public:
         from controller.lock import ControllerLock, ControllerLockHeld
+        from controller.sprite_client import SpriteCLI
         try:
             lock = ControllerLock(ROOT / ".ashes" / "controller.lock").acquire()
         except ControllerLockHeld as e:
@@ -252,7 +277,14 @@ def main(argv=None) -> int:
     app_config = {"models": models, "max_lives_default": 5, "max_lives_absolute": 10,
                   "model_calls_default": 100, "model_calls_max": int(os.environ.get("ASHES_MAX_MODEL_CALLS", "100")),
                   "max_turns": 14, "rescue_preferences": ["none", "personal", "research"],
-                  "memory_modes": ["inherit", "control"], "simulation": bool(a.simulated)}
+                  "memory_modes": ["inherit", "control"], "simulation": bool(a.simulated),
+                  "archive": bool(a.archive)}
+    return store, orch, app_config, token, lock
+
+
+def main(argv=None) -> int:
+    a = parse_args(argv)
+    store, orch, app_config, token, lock = build_app(a)
     srv = make_server(store, orch, a.host, a.port, a.public, app_config, token)
     print(f"ASHES controller on http://{a.host}:{a.port}/")
     if token:

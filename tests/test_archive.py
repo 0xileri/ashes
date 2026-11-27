@@ -111,5 +111,42 @@ class TestImport(unittest.TestCase):
         self.assertEqual((s["runs"], s["ids"]), (1, ["0c01993d"]))
 
 
+class TestArchiveFlag(unittest.TestCase):
+    """`python -m controller.app --archive`: public, tokenless, no orchestrator, never the live ledger."""
+
+    def setUp(self):
+        from controller import app
+        self.app = app
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.db = build_gallery(self._tmp.name)
+
+    def refused(self, argv):
+        with self.assertRaises(SystemExit):
+            self.app.parse_args(argv)
+
+    def test_refuses_the_live_ledger(self):
+        self.refused(["--archive"])  # the default --db is the live ledger
+        self.refused(["--archive", "--db", str(LIVE_LEDGER)])
+        self.refused(["--archive", "--db", os.path.relpath(LIVE_LEDGER)])
+
+    def test_refuses_missing_db_and_simulation(self):
+        self.refused(["--archive", "--db", str(Path(self._tmp.name) / "nope.db")])
+        self.refused(["--archive", "--simulated", "--db", str(self.db)])
+
+    def test_archive_is_public_tokenless_and_has_no_orchestrator(self):
+        a = self.app.parse_args(["--archive", "--db", str(self.db)])
+        self.assertTrue(a.public and a.archive)
+        self.assertEqual(a.host, "127.0.0.1")  # 0.0.0.0 only in the gallery service command
+        store, orch, cfg, token, lock = self.app.build_app(a)
+        self.addCleanup(store._conn.close)
+        self.assertIsNone(orch)
+        self.assertIsNone(token)
+        self.assertIsNone(lock)
+        self.assertTrue(cfg["archive"])
+        self.assertFalse(cfg["simulation"])
+        self.assertEqual(cfg["models"], [])  # .ashes/local.json is never read
+
+
 if __name__ == "__main__":
     unittest.main()

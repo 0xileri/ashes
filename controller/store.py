@@ -8,12 +8,28 @@ worker events are deduplicated on (run_id, source, life, seq).
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 import threading
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Optional
+
+# the live controller ledger; archive tooling must never write to or serve it
+LIVE_LEDGER = Path(__file__).resolve().parent.parent / ".ashes" / "ashes.db"
+
+
+def is_live_ledger(path) -> bool:
+    """True if `path` names the live controller ledger (resolved, case-insensitive on Windows,
+    or the same file through a link)."""
+    p = Path(path).resolve()
+    if os.path.normcase(str(p)) == os.path.normcase(str(LIVE_LEDGER.resolve())):
+        return True
+    try:
+        return p.exists() and LIVE_LEDGER.exists() and os.path.samefile(p, LIVE_LEDGER)
+    except OSError:
+        return False
 
 SCHEMA = """
 PRAGMA journal_mode=WAL;

@@ -17,21 +17,9 @@ ASHES is a personal AI survival experiment living inside a collapsing Fly.io Spr
 
 60 s video, a labelled replay of autonomous run `0c01993d`: https://youtu.be/9Vf3LxhXozA. It is rendered with Remotion from the run's evidence (`video/`).
 
-## X post (attach out/ashes-demo.mp4 natively; under 280 characters)
+## Post
 
-> i built an AI that dies with its computer.
->
-> every death, its whole @flydotio Sprite is restored from a checkpoint. one sentence survives, in Pinecone.
->
-> life 1 died at the door, leaving a partly wrong clue.
-> life 2 still got out on turn 10.
->
-> #hacksgiving
-> github.com/0xileri/ashes
-
-Optional reply: "full video: https://youtu.be/9Vf3LxhXozA. built with Sprites + the Ollama and Pinecone connectors; every death is a real sprite restore."
-
-(On Bluesky, tag Fly.io's account; on LinkedIn/Reddit, mention @flydotio / Fly.io as each platform allows.)
+X post tagging @flydotio: https://x.com/0xileri/status/2126341527215693874
 
 ## Checklist
 
@@ -43,6 +31,6 @@ Optional reply: "full video: https://youtu.be/9Vf3LxhXozA. built with Sprites + 
 - [x] README instructions reproduce the run
 - [x] Public code URL verified accessible (anonymous fetch HTTP 200, 26 Nov 2026)
 - [x] Demo made (labelled REPLAY of real run 0c01993d) and uploaded: https://youtu.be/9Vf3LxhXozA
-- [ ] Post on X / Bluesky / LinkedIn / Reddit tagging @flydotio
+- [x] Post on X tagging @flydotio: https://x.com/0xileri/status/2126341527215693874
 - [ ] Submit the official form (code link, demo link, description)
 - [ ] Save submission confirmation

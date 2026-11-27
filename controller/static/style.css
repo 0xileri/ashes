@@ -38,6 +38,13 @@ h2 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: v
 .banner.replay { background: #12232d; color: #8cc8ef; }
 .banner.done { background: var(--panel); color: var(--ash-dim); }
 .banner.sim { background: #3a0d10; color: #ffb3b6; }
+/* public archive: a persistent notice line, then the run's own replay / scripted / finished label */
+.banner.archive { background: #1b1726; color: #d6c8f5; }
+.banner.archive .archive-note { display: block; }
+.banner.archive .banner-run { display: block; margin-top: 3px; font-weight: 400; }
+.banner.archive .banner-run.replay { color: #8cc8ef; }
+.banner.archive .banner-run.sim { color: #ffb3b6; }
+.banner.archive .banner-run.done { color: var(--ash-dim); }
 .banner:empty { display: none; }
 
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin: 14px 24px; }

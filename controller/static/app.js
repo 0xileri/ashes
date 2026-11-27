@@ -120,30 +120,40 @@
     $("h-mission").title = v.mission.join(", ");
     $("h-rescue").title = v.rescue.join(", ");
   }
+  const ARCHIVE_NOTE = "Public archive of real recorded runs. This is a labelled REPLAY, not a live agent. "
+    + "You cannot start a life from this page.";
   function banner() {
     const b = $("banner");
     b.className = "banner";
+    b.textContent = "";
     if (S.config && S.config.simulation) {
       b.classList.add("sim");
       b.textContent = "TEST SIMULATION DATA (local simulator + mock model). NOT A REAL RUN. Never use for demo evidence.";
       return;
     }
-    if (!S.run) { b.textContent = ""; return; }
-    if (S.run.config && S.run.config.scripted_fixture) {
-      b.classList.add("sim");
-      b.textContent = `SCRIPTED INTEGRATION TEST on the real Sprite (fixed replies, no model). Proves death → Pinecone → restore → rebirth. Not an autonomous result.${S.mode === "replay" ? " REPLAY." : ""}`;
+    let cls = "", text = "";
+    if (S.run && S.run.config && S.run.config.scripted_fixture) {
+      cls = "sim";
+      text = `SCRIPTED INTEGRATION TEST on the real Sprite (fixed replies, no model). Proves death → Pinecone → restore → rebirth. Not an autonomous result.${S.mode === "replay" ? " REPLAY." : ""}`;
+    } else if (S.run && S.mode === "replay") {
+      cls = "replay";
+      text = `REPLAY of a recorded run (started ${new Date(S.run.created_at).toLocaleString()}) at ${$("replay-speed").value}× speed. Not live. Every event is from the real run.`;
+    } else if (S.run && S.mode === "live") {
+      cls = "live";
+      text = `LIVE · run ${S.run.id.slice(0, 8)} · ${S.run.config.memory_mode === "control" ? "no-memory control" : "epitaph inheritance"} · rescue preference: ${S.run.config.rescue_pref}`;
+    } else if (S.run) {
+      cls = "done";
+      text = `Finished run ${S.run.id.slice(0, 8)} · ${S.run.state.replace(/_/g, " ")}${S.run.state_detail ? " — " + S.run.state_detail : ""}`;
+    }
+    if (S.config && S.config.archive) {
+      // public archive: a persistent notice, with the run's own (replay / scripted / finished) label under it
+      b.classList.add("archive");
+      b.appendChild(el("span", "archive-note", ARCHIVE_NOTE));
+      if (text) b.appendChild(el("span", `banner-run ${cls}`, text));
       return;
     }
-    if (S.mode === "replay") {
-      b.classList.add("replay");
-      b.textContent = `REPLAY of a recorded run (started ${new Date(S.run.created_at).toLocaleString()}) at ${$("replay-speed").value}× speed. Not live. Every event is from the real run.`;
-    } else if (S.mode === "live") {
-      b.classList.add("live");
-      b.textContent = `LIVE · run ${S.run.id.slice(0, 8)} · ${S.run.config.memory_mode === "control" ? "no-memory control" : "epitaph inheritance"} · rescue preference: ${S.run.config.rescue_pref}`;
-    } else {
-      b.classList.add("done");
-      b.textContent = `Finished run ${S.run.id.slice(0, 8)} · ${S.run.state.replace(/_/g, " ")}${S.run.state_detail ? " — " + S.run.state_detail : ""}`;
-    }
+    if (cls) b.classList.add(cls);
+    b.textContent = text;
   }
 
   // ---------- feed ----------
@@ -441,7 +451,8 @@
     resetDisplay();
     if (!id) { S.run = null; S.mode = "idle"; renderHeader(); banner(); return; }
     S.run = await getJSON(`/api/runs/${id}`);
-    S.mode = TERMINAL.has(S.run.state) ? "done" : "live";
+    // an archive run is never shown as live, whatever state it was exported in
+    S.mode = TERMINAL.has(S.run.state) || (S.config && S.config.archive) ? "done" : "live";
     banner(); renderHeader();
     await pump(false);
     if (S.mode === "done") loadReport(); else schedule();
@@ -512,7 +523,8 @@
     return j;
   }
   function setupOperator() {
-    if (!opToken || !S.config.operator_enabled) return;
+    // never on the public archive, even if a stale #op= fragment was in the address bar
+    if (S.config.archive || !opToken || !S.config.operator_enabled) return;
     $("setup").hidden = false;
     const sel = $("f-model");
     sel.textContent = "";
@@ -538,6 +550,19 @@
 
   const PARAMS = new URLSearchParams(location.search);
   const PRESENT = PARAMS.get("present") === "1";
+  const ARCHIVE_DEFAULT_RUN = "0c01993d-5825-4f5e-b0eb-707cac0db290"; // the autonomous escape run
+
+  // ?run= takes a full run id, or a prefix of at least 8 hex characters (e.g. ?run=0c01993d)
+  // that matches exactly one run. An unknown or ambiguous value is ignored, never guessed.
+  function pickRun(runs, want) {
+    if (!want) return null;
+    const w = want.trim().toLowerCase();
+    const exact = runs.find((r) => r.id === w);
+    if (exact) return exact.id;
+    if (!/^[0-9a-f]{8}[0-9a-f-]*$/.test(w)) return null;
+    const hits = runs.filter((r) => r.id.startsWith(w));
+    return hits.length === 1 ? hits[0].id : null;
+  }
 
   async function main() {
     if (PRESENT) document.body.classList.add("present");
@@ -551,12 +576,14 @@
     $("run-select").addEventListener("change", (e) => loadRun(e.target.value));
     $("b-replay").addEventListener("click", replay);
     $("replay-speed").addEventListener("change", banner);
-    const want = PARAMS.get("run");
-    const first = want && runs.some((r) => r.id === want) ? want : runs[0] && runs[0].id;
+    // default: on the archive the escape run (if present), otherwise the newest run
+    const fallback = S.config.archive && runs.some((r) => r.id === ARCHIVE_DEFAULT_RUN)
+      ? ARCHIVE_DEFAULT_RUN : runs[0] && runs[0].id;
+    const first = pickRun(runs, PARAMS.get("run")) || fallback;
     if (first) { $("run-select").value = first; await loadRun(first); }
     if (PARAMS.get("replay") === "1") replay();
     setInterval(async () => {
-      if (S.mode === "replay") return;
+      if (S.mode === "replay" || S.config.archive) return; // the archive has no live runs to follow
       try {
         const rs = await refreshRuns();
         // follow a newly started live run when not already watching one

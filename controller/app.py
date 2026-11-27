@@ -149,6 +149,16 @@ class Handler(BaseHTTPRequestHandler):
         return self._send(200, p.read_bytes(), ctype)
 
     # ---- POST (operator only) ---------------------------------------------------------------
+    def _drain_body(self) -> None:
+        """Read and discard a small request body before refusing, so the client gets the
+        refusal instead of a connection reset (bounded: at most 4096 bytes)."""
+        try:
+            length = min(max(int(self.headers.get("Content-Length", "0")), 0), 4096)
+        except ValueError:
+            return
+        if length:
+            self.rfile.read(length)
+
     def _authorized(self) -> bool:
         if self.public or not self.operator_token or self.orch is None:
             return False
@@ -159,6 +169,7 @@ class Handler(BaseHTTPRequestHandler):
         u = urlparse(self.path)
         parts = [p for p in u.path.split("/") if p]
         if not self._authorized():
+            self._drain_body()
             return self.err(403, "operator authorization required")
         try:
             length = int(self.headers.get("Content-Length", "0"))
@@ -197,6 +208,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.err(409, str(e)[:200])
 
     def do_PUT(self):
+        self._drain_body()
         self.err(405, "method not allowed")
 
     do_DELETE = do_PATCH = do_PUT

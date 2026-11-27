@@ -9,7 +9,10 @@ import os
 import re
 import sqlite3
 import tempfile
+import threading
 import unittest
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -146,6 +149,100 @@ class TestArchiveFlag(unittest.TestCase):
         self.assertTrue(cfg["archive"])
         self.assertFalse(cfg["simulation"])
         self.assertEqual(cfg["models"], [])  # .ashes/local.json is never read
+
+
+FORBIDDEN = ("lease", "life_tag", "ember-", "restore_output", "Bearer", "api.sprites.dev/v1/gateway/", "#op=",
+             "sprites.app")
+
+
+class TestArchiveAPI(unittest.TestCase):
+    """The archive server, started the way `--archive` starts it, over the real exports."""
+
+    @classmethod
+    def setUpClass(cls):
+        from controller import app
+        cls._tmp = tempfile.TemporaryDirectory()
+        db = build_gallery(cls._tmp.name)
+        a = app.parse_args(["--archive", "--db", str(db), "--port", "0"])
+        cls.store, orch, cfg, token, _ = app.build_app(a)
+        cls.srv = app.make_server(cls.store, orch, a.host, a.port, a.public, cfg, token)
+        threading.Thread(target=cls.srv.serve_forever, daemon=True).start()
+        cls.base = f"http://127.0.0.1:{cls.srv.server_address[1]}"
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.srv.shutdown()
+        cls.srv.server_close()
+        cls.store._conn.close()
+        cls._tmp.cleanup()
+
+    def request(self, path, method="GET", body=None, headers=None):
+        req = urllib.request.Request(self.base + path, method=method, headers=headers or {},
+                                     data=json.dumps(body).encode() if body is not None else None)
+        try:
+            with urllib.request.urlopen(req, timeout=10) as r:
+                return r.status, r.read().decode("utf-8")
+        except urllib.error.HTTPError as e:
+            with e:
+                return e.code, e.read().decode("utf-8")
+
+    def get_json(self, path):
+        st, text = self.request(path)
+        self.assertEqual(st, 200, path)
+        return json.loads(text), text
+
+    def assert_clean(self, text, where):
+        for bad in FORBIDDEN:
+            self.assertNotIn(bad, text, f"{bad!r} served by {where}")
+        self.assertIsNone(re.search(r"ashes-world-[0-9a-f]", text), f"world Sprite name served by {where}")
+
+    def test_config_is_archive_and_read_only(self):
+        cfg, _ = self.get_json("/api/config")
+        self.assertIs(cfg["archive"], True)
+        self.assertIs(cfg["simulation"], False)
+        self.assertIs(cfg["operator_enabled"], False)
+
+    def test_lists_the_four_runs(self):
+        data, text = self.get_json("/api/runs")
+        self.assertEqual({r["id"] for r in data["runs"]}, ALL_RUNS)
+        self.assert_clean(text, "/api/runs")
+
+    def test_escape_run_replays(self):
+        run, _ = self.get_json(f"/api/runs/{ESCAPE_RUN}")
+        self.assertEqual(run["state"], "ESCAPED")
+        self.assertEqual([l["life"] for l in run["lives"]], [1, 2])
+        evs, _ = self.get_json(f"/api/runs/{ESCAPE_RUN}/events?after=0")
+        ids = [e["event_id"] for e in evs["events"]]
+        self.assertEqual(ids, sorted(ids))
+        self.assertEqual(len(ids), 84)
+        types = {e["type"] for e in evs["events"]}
+        self.assertLessEqual({"death", "epitaph_candidate", "epitaph_saved", "restore_started", "restore_verified",
+                              "escape"}, types)
+        report, _ = self.get_json(f"/api/runs/{ESCAPE_RUN}/report")
+        self.assertEqual(report["state"], "ESCAPED")
+
+    def test_no_secrets_or_identity_in_any_response(self):
+        for rid in ALL_RUNS:
+            for path in (f"/api/runs/{rid}", f"/api/runs/{rid}/events?after=0", f"/api/runs/{rid}/report"):
+                _, text = self.get_json(path)
+                self.assert_clean(text, path)
+
+    def test_mutations_are_denied(self):
+        for headers in ({}, {"X-Ashes-Operator": "guess"}, {"X-Ashes-Operator": ""}):
+            st, _ = self.request("/api/runs", "POST", {"model": "gpt-oss:120b"},
+                                 {"Content-Type": "application/json", **headers})
+            self.assertEqual(st, 403)
+            st, _ = self.request(f"/api/runs/{ESCAPE_RUN}/cancel", "POST", {}, headers)
+            self.assertEqual(st, 403)
+        for method in ("PUT", "DELETE", "PATCH"):
+            st, _ = self.request(f"/api/runs/{ESCAPE_RUN}", method)
+            self.assertEqual(st, 405, method)
+
+    def test_database_and_repo_files_are_not_served(self):
+        for path in ("/static/gallery.db", "/gallery.db", "/.ashes/gallery.db", "/static/..%2fapp.py",
+                     "/docs/evidence/runs/", "/static/app.py"):
+            st, _ = self.request(path)
+            self.assertEqual(st, 404, path)
 
 
 if __name__ == "__main__":

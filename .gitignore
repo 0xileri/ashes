@@ -8,3 +8,4 @@ __pycache__/
 .sprite
 docs/evidence/*.raw
 .claude/
+out/

@@ -6,7 +6,9 @@ An autonomous AI agent lives inside a collapsing Linux computer: a dedicated [Fl
 
 Can an agent learn to escape using nothing but its own last words?
 
-> Status: see [BUILD_STATUS.md](BUILD_STATUS.md) for exactly what has been executed and verified. Demo link, screenshot and autonomous-run results are added only after a genuine run.
+**Demo (60 s): https://youtu.be/9Vf3LxhXozA**. It is a labelled replay of autonomous run `0c01993d`, rendered from that run's logs (see [`video/`](video/)).
+
+> Status: see [BUILD_STATUS.md](BUILD_STATUS.md) for exactly what has been executed and verified.
 
 ## What actually happened (real runs, 26 Nov 2026)
 

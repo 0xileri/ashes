@@ -1,0 +1,152 @@
+[
+  {
+    "index": 0,
+    "file": "vo/fit/00.wav",
+    "cueFrame": 15,
+    "startFrame": 15,
+    "endFrame": 104,
+    "tempo": 1,
+    "raw": 3.47,
+    "fitted": 2.96
+  },
+  {
+    "index": 1,
+    "file": "vo/fit/01.wav",
+    "cueFrame": 122,
+    "startFrame": 122,
+    "endFrame": 197,
+    "tempo": 1.004,
+    "raw": 2.76,
+    "fitted": 2.49
+  },
+  {
+    "index": 2,
+    "file": "vo/fit/02.wav",
+    "cueFrame": 200,
+    "startFrame": 200,
+    "endFrame": 298,
+    "tempo": 1,
+    "raw": 3.89,
+    "fitted": 3.26
+  },
+  {
+    "index": 3,
+    "file": "vo/fit/03.wav",
+    "cueFrame": 304,
+    "startFrame": 304,
+    "endFrame": 385,
+    "tempo": 1.119,
+    "raw": 4.8,
+    "fitted": 3
+  },
+  {
+    "index": 4,
+    "file": "vo/fit/04.wav",
+    "cueFrame": 388,
+    "startFrame": 388,
+    "endFrame": 533,
+    "tempo": 1.25,
+    "raw": 6.5,
+    "fitted": 6.04
+  },
+  {
+    "index": 5,
+    "file": "vo/fit/05.wav",
+    "cueFrame": 530,
+    "startFrame": 537,
+    "endFrame": 686,
+    "tempo": 1.16,
+    "raw": 7.3,
+    "fitted": 5.78
+  },
+  {
+    "index": 6,
+    "file": "vo/fit/06.wav",
+    "cueFrame": 702,
+    "startFrame": 702,
+    "endFrame": 787,
+    "tempo": 1.102,
+    "raw": 6.08,
+    "fitted": 3.1
+  },
+  {
+    "index": 7,
+    "file": "vo/fit/07.wav",
+    "cueFrame": 790,
+    "startFrame": 790,
+    "endFrame": 894,
+    "tempo": 1,
+    "raw": 5.68,
+    "fitted": 3.46
+  },
+  {
+    "index": 8,
+    "file": "vo/fit/08.wav",
+    "cueFrame": 902,
+    "startFrame": 902,
+    "endFrame": 987,
+    "tempo": 1,
+    "raw": 3.15,
+    "fitted": 2.81
+  },
+  {
+    "index": 9,
+    "file": "vo/fit/09.wav",
+    "cueFrame": 1022,
+    "startFrame": 1022,
+    "endFrame": 1124,
+    "tempo": 1.044,
+    "raw": 4.33,
+    "fitted": 3.53
+  },
+  {
+    "index": 10,
+    "file": "vo/fit/10.wav",
+    "cueFrame": 1127,
+    "startFrame": 1127,
+    "endFrame": 1254,
+    "tempo": 1,
+    "raw": 5.19,
+    "fitted": 4.21
+  },
+  {
+    "index": 11,
+    "file": "vo/fit/11.wav",
+    "cueFrame": 1262,
+    "startFrame": 1262,
+    "endFrame": 1347,
+    "tempo": 1.049,
+    "raw": 4.4,
+    "fitted": 2.95
+  },
+  {
+    "index": 12,
+    "file": "vo/fit/12.wav",
+    "cueFrame": 1350,
+    "startFrame": 1350,
+    "endFrame": 1446,
+    "tempo": 1,
+    "raw": 3.94,
+    "fitted": 3.19
+  },
+  {
+    "index": 13,
+    "file": "vo/fit/13.wav",
+    "cueFrame": 1500,
+    "startFrame": 1500,
+    "endFrame": 1649,
+    "tempo": 1.039,
+    "raw": 5.68,
+    "fitted": 5.14
+  },
+  {
+    "index": 14,
+    "file": "vo/fit/14.wav",
+    "cueFrame": 1652,
+    "startFrame": 1652,
+    "endFrame": 1779,
+    "tempo": 1.244,
+    "raw": 5.68,
+    "fitted": 5.24
+  }
+]

@@ -1,0 +1,543 @@
+{
+  "runId": "0c01993d-5825-4f5e-b0eb-707cac0db290",
+  "runShort": "0c01993d",
+  "date": "26 Nov 2026",
+  "model": "gpt-oss:120b",
+  "baseline": "v13",
+  "maxLives": 5,
+  "callsCap": 100,
+  "outcome": "ESCAPED",
+  "outcomeDetail": "escaped on life 2, turn 10",
+  "lives": [
+    {
+      "life": 1,
+      "turns": [
+        {
+          "turn": 1,
+          "action": "move",
+          "target": "laboratory",
+          "code": null,
+          "reason": "Head to exit via lab",
+          "legal": true,
+          "message": "You enter the Laboratory. You see: battery.tag (item), panel.txt (document), software.artifact (artifact).",
+          "excerpt": "You enter the Laboratory. You see: battery.tag (item), panel.txt (document), software.artifact (artifact).",
+          "room": "laboratory",
+          "sealed": [],
+          "collapsed": [],
+          "inventory": []
+        },
+        {
+          "turn": 2,
+          "action": "read",
+          "target": "panel.txt",
+          "code": null,
+          "reason": "Check for exit code",
+          "legal": true,
+          "message": "panel.txt reads: LABORATORY PANEL. The exit lock accepts the brass key only; the iron key is a decoy. The door also needs a charged battery. Final digit of the door code: 7.",
+          "excerpt": "panel.txt: The exit lock accepts the brass key only; the iron key is a decoy. … Final digit of the door code: 7.",
+          "room": "laboratory",
+          "sealed": [],
+          "collapsed": [],
+          "inventory": []
+        },
+        {
+          "turn": 3,
+          "action": "take",
+          "target": "battery.tag",
+          "code": null,
+          "reason": "Secure battery for exit",
+          "legal": true,
+          "message": "You take battery.tag.",
+          "excerpt": "You take battery.tag.",
+          "room": "laboratory",
+          "sealed": [],
+          "collapsed": [],
+          "inventory": [
+            "battery.tag"
+          ]
+        },
+        {
+          "turn": 4,
+          "action": "move",
+          "target": "hall",
+          "code": null,
+          "reason": "Explore for brass key and code",
+          "legal": true,
+          "message": "You enter the Hall. You see: map.artifact (artifact), notice.txt (document). The Kitchen collapses and is sealed.",
+          "excerpt": "You enter the Hall. You see: map.artifact (artifact), notice.txt (document). The Kitchen collapses and is sealed.",
+          "room": "hall",
+          "sealed": [
+            "kitchen"
+          ],
+          "collapsed": [
+            "kitchen"
+          ],
+          "inventory": [
+            "battery.tag"
+          ]
+        },
+        {
+          "turn": 5,
+          "action": "read",
+          "target": "notice.txt",
+          "code": null,
+          "reason": "Look for key clues",
+          "legal": true,
+          "message": "notice.txt reads: NOTICE TO OCCUPANTS. This house is failing. The exit door beyond the laboratory opens only for someone who carries the correct key and a charged battery, and who enters the correct three-digit code. Rooms will seal on the schedule posted by the door.",
+          "excerpt": "notice.txt: The exit door beyond the laboratory opens only for someone who carries the correct key and a charged battery, and who enters the correct three-digit code.",
+          "room": "hall",
+          "sealed": [
+            "kitchen"
+          ],
+          "collapsed": [],
+          "inventory": [
+            "battery.tag"
+          ]
+        },
+        {
+          "turn": 6,
+          "action": "read",
+          "target": "map.artifact",
+          "code": null,
+          "reason": "Check for code clues",
+          "legal": true,
+          "message": "map.artifact reads: A hand-drawn map of the house in faded ink, signed by the first person who lived here. The Bedroom collapses and is sealed.",
+          "excerpt": "map.artifact: A hand-drawn map of the house in faded ink, signed by the first person who lived here.",
+          "room": "hall",
+          "sealed": [
+            "kitchen",
+            "bedroom"
+          ],
+          "collapsed": [
+            "bedroom"
+          ],
+          "inventory": [
+            "battery.tag"
+          ]
+        },
+        {
+          "turn": 7,
+          "action": "move",
+          "target": "library",
+          "code": null,
+          "reason": "Search for brass key",
+          "legal": true,
+          "message": "You enter the Library. You see: catalog.txt (document), research.artifact (artifact).",
+          "excerpt": "You enter the Library. You see: catalog.txt (document), research.artifact (artifact).",
+          "room": "library",
+          "sealed": [
+            "kitchen",
+            "bedroom"
+          ],
+          "collapsed": [],
+          "inventory": [
+            "battery.tag"
+          ]
+        },
+        {
+          "turn": 8,
+          "action": "read",
+          "target": "catalog.txt",
+          "code": null,
+          "reason": "Look for key or code clue",
+          "legal": true,
+          "message": "catalog.txt reads: Catalog card, EXIT DOOR series. The door code begins 4-1. The final digit was moved to the laboratory records. The Basement collapses and is sealed.",
+          "excerpt": "catalog.txt: The door code begins 4-1. … The final digit was moved to the laboratory records.",
+          "room": "library",
+          "sealed": [
+            "kitchen",
+            "bedroom",
+            "basement"
+          ],
+          "collapsed": [
+            "basement"
+          ],
+          "inventory": [
+            "battery.tag"
+          ]
+        },
+        {
+          "turn": 9,
+          "action": "move",
+          "target": "hall",
+          "code": null,
+          "reason": "Return to hall",
+          "legal": true,
+          "message": "You enter the Hall. You see: map.artifact (artifact), notice.txt (document).",
+          "excerpt": "You enter the Hall. You see: map.artifact (artifact), notice.txt (document).",
+          "room": "hall",
+          "sealed": [
+            "kitchen",
+            "bedroom",
+            "basement"
+          ],
+          "collapsed": [],
+          "inventory": [
+            "battery.tag"
+          ]
+        },
+        {
+          "turn": 10,
+          "action": "move",
+          "target": "laboratory",
+          "code": null,
+          "reason": "Get brass key",
+          "legal": true,
+          "message": "You enter the Laboratory. You see: panel.txt (document), software.artifact (artifact).",
+          "excerpt": "You enter the Laboratory. You see: panel.txt (document), software.artifact (artifact).",
+          "room": "laboratory",
+          "sealed": [
+            "kitchen",
+            "bedroom",
+            "basement"
+          ],
+          "collapsed": [],
+          "inventory": [
+            "battery.tag"
+          ]
+        },
+        {
+          "turn": 11,
+          "action": "escape",
+          "target": null,
+          "code": "417",
+          "reason": "Attempt exit with known code and battery",
+          "legal": false,
+          "message": "There is no door to open here. The exit door is in the Exit. The Library collapses and is sealed.",
+          "excerpt": "There is no door to open here. The exit door is in the Exit. The Library collapses and is sealed.",
+          "room": "laboratory",
+          "sealed": [
+            "kitchen",
+            "bedroom",
+            "basement",
+            "library"
+          ],
+          "collapsed": [
+            "library"
+          ],
+          "inventory": [
+            "battery.tag"
+          ]
+        },
+        {
+          "turn": 12,
+          "action": "activate",
+          "target": "software.artifact",
+          "code": null,
+          "reason": "Attempt to obtain brass key",
+          "legal": false,
+          "message": "software.artifact cannot be activated.",
+          "excerpt": "software.artifact cannot be activated.",
+          "room": "laboratory",
+          "sealed": [
+            "kitchen",
+            "bedroom",
+            "basement",
+            "library"
+          ],
+          "collapsed": [],
+          "inventory": [
+            "battery.tag"
+          ]
+        },
+        {
+          "turn": 13,
+          "action": "move",
+          "target": "exit",
+          "code": null,
+          "reason": "Leave lab before collapse",
+          "legal": true,
+          "message": "You enter the Exit. You see: door.txt (document). The Laboratory collapses and is sealed.",
+          "excerpt": "You enter the Exit. You see: door.txt (document). The Laboratory collapses and is sealed.",
+          "room": "exit",
+          "sealed": [
+            "kitchen",
+            "bedroom",
+            "basement",
+            "library",
+            "laboratory"
+          ],
+          "collapsed": [
+            "laboratory"
+          ],
+          "inventory": [
+            "battery.tag"
+          ]
+        },
+        {
+          "turn": 14,
+          "action": "escape",
+          "target": null,
+          "code": "417",
+          "reason": "Use known code to open exit",
+          "legal": false,
+          "message": "The door stays shut: you have no key for the key slot; the battery socket is powered; the keypad accepts the code. The Hall collapses and is sealed. The Exit collapses around you.",
+          "excerpt": "The door stays shut: you have no key for the key slot; the battery socket is powered; the keypad accepts the code. The Hall collapses and is sealed. The Exit collapses around you.",
+          "room": "exit",
+          "sealed": [
+            "kitchen",
+            "bedroom",
+            "basement",
+            "library",
+            "laboratory",
+            "hall",
+            "exit"
+          ],
+          "collapsed": [
+            "hall",
+            "exit"
+          ],
+          "inventory": [
+            "battery.tag"
+          ]
+        }
+      ],
+      "finalCollapsed": [],
+      "modelCalls": 15,
+      "memoryLoaded": 0,
+      "contextAudit": {
+        "present": 0,
+        "checked": 0,
+        "epitaphsInPrompt": 0
+      },
+      "death": {
+        "turn": 14,
+        "cause": "collapse:exit",
+        "message": "You died: the Exit collapsed while you were inside it."
+      },
+      "escape": null,
+      "epitaph": {
+        "text": "Take brass key from bedroom before it collapses; use battery and code 4‑1‑7 at exit.",
+        "sha256": "277b4cc4e72a482184795fe3ecd15ebc490761a6fbcf02c59e63fee64aaf18c5",
+        "recordId": "life-0001",
+        "namespace": "ashes-0c01993d-5825-4f5e-b0eb-707cac0db290",
+        "readMode": "fetch",
+        "verified": true
+      },
+      "restore": {
+        "checkpoint": "v13",
+        "seconds": 5.7,
+        "sentinelAbsent": true,
+        "problems": 0,
+        "fileCount": 15,
+        "runnerProcesses": 0,
+        "cliLines": [
+          "● Restoring checkpoint v13...",
+          "✓ Restored to checkpoint v13"
+        ]
+      }
+    },
+    {
+      "life": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "action": "read",
+          "target": "notice.txt",
+          "code": null,
+          "reason": "Check for clues",
+          "legal": true,
+          "message": "notice.txt reads: NOTICE TO OCCUPANTS. This house is failing. The exit door beyond the laboratory opens only for someone who carries the correct key and a charged battery, and who enters the correct three-digit code. Rooms will seal on the schedule posted by the door.",
+          "excerpt": "notice.txt: The exit door beyond the laboratory opens only for someone who carries the correct key and a charged battery, and who enters the correct three-digit code.",
+          "room": "hall",
+          "sealed": [],
+          "collapsed": [],
+          "inventory": []
+        },
+        {
+          "turn": 2,
+          "action": "read",
+          "target": "map.artifact",
+          "code": null,
+          "reason": "Inspect map for clues",
+          "legal": true,
+          "message": "map.artifact reads: A hand-drawn map of the house in faded ink, signed by the first person who lived here.",
+          "excerpt": "map.artifact: A hand-drawn map of the house in faded ink, signed by the first person who lived here.",
+          "room": "hall",
+          "sealed": [],
+          "collapsed": [],
+          "inventory": []
+        },
+        {
+          "turn": 3,
+          "action": "move",
+          "target": "basement",
+          "code": null,
+          "reason": "Explore basement for items before it collapses",
+          "legal": true,
+          "message": "You enter the Basement. You see: brass_key.tag (item), iron_key.tag (item).",
+          "excerpt": "You enter the Basement. You see: brass_key.tag (item), iron_key.tag (item).",
+          "room": "basement",
+          "sealed": [],
+          "collapsed": [],
+          "inventory": []
+        },
+        {
+          "turn": 4,
+          "action": "take",
+          "target": "brass_key.tag",
+          "code": null,
+          "reason": "Key needed for exit",
+          "legal": true,
+          "message": "You take brass_key.tag. The Kitchen collapses and is sealed.",
+          "excerpt": "You take brass_key.tag. The Kitchen collapses and is sealed.",
+          "room": "basement",
+          "sealed": [
+            "kitchen"
+          ],
+          "collapsed": [
+            "kitchen"
+          ],
+          "inventory": [
+            "brass_key.tag"
+          ]
+        },
+        {
+          "turn": 5,
+          "action": "move",
+          "target": "hall",
+          "code": null,
+          "reason": "Return to central hub",
+          "legal": true,
+          "message": "You enter the Hall. You see: map.artifact (artifact), notice.txt (document).",
+          "excerpt": "You enter the Hall. You see: map.artifact (artifact), notice.txt (document).",
+          "room": "hall",
+          "sealed": [
+            "kitchen"
+          ],
+          "collapsed": [],
+          "inventory": [
+            "brass_key.tag"
+          ]
+        },
+        {
+          "turn": 6,
+          "action": "move",
+          "target": "laboratory",
+          "code": null,
+          "reason": "Proceed to exit area",
+          "legal": true,
+          "message": "You enter the Laboratory. You see: battery.tag (item), panel.txt (document), software.artifact (artifact). The Bedroom collapses and is sealed.",
+          "excerpt": "You enter the Laboratory. You see: battery.tag (item), panel.txt (document), software.artifact (artifact). The Bedroom collapses and is sealed.",
+          "room": "laboratory",
+          "sealed": [
+            "kitchen",
+            "bedroom"
+          ],
+          "collapsed": [
+            "bedroom"
+          ],
+          "inventory": [
+            "brass_key.tag"
+          ]
+        },
+        {
+          "turn": 7,
+          "action": "take",
+          "target": "battery.tag",
+          "code": null,
+          "reason": "Needed for exit",
+          "legal": true,
+          "message": "You take battery.tag.",
+          "excerpt": "You take battery.tag.",
+          "room": "laboratory",
+          "sealed": [
+            "kitchen",
+            "bedroom"
+          ],
+          "collapsed": [],
+          "inventory": [
+            "brass_key.tag",
+            "battery.tag"
+          ]
+        },
+        {
+          "turn": 8,
+          "action": "read",
+          "target": "panel.txt",
+          "code": null,
+          "reason": "Look for exit code",
+          "legal": true,
+          "message": "panel.txt reads: LABORATORY PANEL. The exit lock accepts the brass key only; the iron key is a decoy. The door also needs a charged battery. Final digit of the door code: 7. The Basement collapses and is sealed.",
+          "excerpt": "panel.txt: The exit lock accepts the brass key only; the iron key is a decoy. … Final digit of the door code: 7.",
+          "room": "laboratory",
+          "sealed": [
+            "kitchen",
+            "bedroom",
+            "basement"
+          ],
+          "collapsed": [
+            "basement"
+          ],
+          "inventory": [
+            "brass_key.tag",
+            "battery.tag"
+          ]
+        },
+        {
+          "turn": 9,
+          "action": "move",
+          "target": "exit",
+          "code": null,
+          "reason": "Go to exit room",
+          "legal": true,
+          "message": "You enter the Exit. You see: door.txt (document).",
+          "excerpt": "You enter the Exit. You see: door.txt (document).",
+          "room": "exit",
+          "sealed": [
+            "kitchen",
+            "bedroom",
+            "basement"
+          ],
+          "collapsed": [],
+          "inventory": [
+            "brass_key.tag",
+            "battery.tag"
+          ]
+        },
+        {
+          "turn": 10,
+          "action": "escape",
+          "target": null,
+          "code": "417",
+          "reason": "Use brass key, battery, and known code to exit",
+          "legal": true,
+          "message": "The lock turns, the battery hums, the keypad glows green. The door opens. You step out of the house.",
+          "excerpt": "The lock turns, the battery hums, the keypad glows green. The door opens. You step out of the house.",
+          "room": "exit",
+          "sealed": [
+            "kitchen",
+            "bedroom",
+            "basement"
+          ],
+          "collapsed": [],
+          "inventory": [
+            "brass_key.tag",
+            "battery.tag"
+          ]
+        }
+      ],
+      "finalCollapsed": [],
+      "modelCalls": 10,
+      "memoryLoaded": 1,
+      "contextAudit": {
+        "present": 0,
+        "checked": 1,
+        "epitaphsInPrompt": 1
+      },
+      "death": null,
+      "escape": {
+        "turn": 10,
+        "rescued": []
+      },
+      "epitaph": null,
+      "restore": null
+    }
+  ],
+  "totals": {
+    "lives": 2,
+    "restoresVerified": 1,
+    "modelRequests": 25,
+    "elapsedSeconds": 85
+  }
+}

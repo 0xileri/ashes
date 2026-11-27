@@ -13,18 +13,23 @@ ASHES is a personal AI survival experiment living inside a collapsing Fly.io Spr
 - Run `9978e094`: 5 lives, 5 deaths, 4 verified restores. Not every run escapes.
 - Restore + clean-world verification took ~5–7 s per rebirth on the Sprite.
 
-## X / Bluesky post (fill links; publish only after the demo exists)
+## Demo
 
-> i built an ai that lives inside a dying computer.
+60 s video, a labelled replay of autonomous run `0c01993d`: https://youtu.be/9Vf3LxhXozA. It is rendered with Remotion from the run's evidence (`video/`).
+
+## X post (attach out/ashes-demo.mp4 natively; under 280 characters)
+
+> i built an AI that dies with its computer.
 >
-> every time it dies, its entire @flydotio sprite is restored to a clean checkpoint. it can leave behind exactly one sentence in pinecone.
+> every death, its whole @flydotio Sprite is restored from a checkpoint. one sentence survives, in Pinecone.
 >
-> life 1 worked out the door code, then died at the door with no key: "use battery and code 4-1-7 at exit."
-> life 2 read that line and walked out on turn 10.
+> life 1 died at the door, leaving a partly wrong clue.
+> life 2 still got out on turn 10.
 >
-> this is ashes, built for #hacksgiving with sprites + the ollama and pinecone connectors.
->
-> [demo link] https://github.com/0xileri/ashes
+> #hacksgiving
+> github.com/0xileri/ashes
+
+Optional reply: "full video: https://youtu.be/9Vf3LxhXozA. built with Sprites + the Ollama and Pinecone connectors; every death is a real sprite restore."
 
 (On Bluesky, tag Fly.io's account; on LinkedIn/Reddit, mention @flydotio / Fly.io as each platform allows.)
 
@@ -37,7 +42,7 @@ ASHES is a personal AI survival experiment living inside a collapsing Fly.io Spr
 - [x] Actual autonomous run with real outcome and sanitized proof (run `0c01993d`)
 - [x] README instructions reproduce the run
 - [x] Public code URL verified accessible (anonymous fetch HTTP 200, 26 Nov 2026)
-- [ ] Demo recorded (live run or labelled REPLAY of a real run) and uploaded
+- [x] Demo made (labelled REPLAY of real run 0c01993d) and uploaded: https://youtu.be/9Vf3LxhXozA
 - [ ] Post on X / Bluesky / LinkedIn / Reddit tagging @flydotio
 - [ ] Submit the official form (code link, demo link, description)
 - [ ] Save submission confirmation

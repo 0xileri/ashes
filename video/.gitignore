@@ -1,0 +1,5 @@
+node_modules/
+.render-props.json
+public/soundtrack.mp3
+public/ashes-score.wav
+public/vo/fit/

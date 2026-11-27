@@ -1,0 +1,23 @@
+{
+  "name": "ashes-demo-video",
+  "private": true,
+  "type": "module",
+  "description": "45-60 s demo video for X, rendered with Remotion from the sanitized evidence of autonomous run 0c01993d",
+  "scripts": {
+    "extract": "node scripts/extract-run.mjs",
+    "score": "node --disable-warning=ExperimentalWarning scripts/make-soundtrack.mjs",
+    "vo": "node --disable-warning=ExperimentalWarning scripts/vo-manifest.mjs",
+    "captions": "node --disable-warning=ExperimentalWarning scripts/make-srt.mjs",
+    "studio": "npm run extract && npm run score && npm run vo && remotion studio",
+    "render": "npm run extract && npm run score && npm run vo && node scripts/render.mjs && npm run captions"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.547"
+  },
+  "optionalDependencies": {
+    "@remotion/compositor-win32-x64-msvc": "4.0.547"
+  }
+}

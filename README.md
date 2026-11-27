@@ -10,9 +10,11 @@ Can an agent learn to escape using nothing but its own last words?
 
 ## Try it
 
-A public, read-only archive of the real recorded runs. Every page is a labelled REPLAY, not a live agent, and visitors cannot start a life. The landing page replays the escape run:
+A public, read-only archive of the real recorded runs, served from its own Fly.io Sprite. Every page is a labelled REPLAY, not a live agent, and visitors cannot start a life. This link replays the escape run:
 
-`https://<gallery-sprite>-<org-id>.sprites.app/?run=0c01993d&replay=1` (placeholder: the owner will replace this with the real Sprite URL after deploy)
+**https://ashes-gallery-52114c-b6yvg.sprites.app/?run=0c01993d&replay=1**
+
+The gallery Sprite is separate from the agent's world Sprite, which stays private. The first load can take a second or two while the gallery Sprite wakes up.
 
 Run the same archive locally:
 

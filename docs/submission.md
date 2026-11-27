@@ -32,5 +32,5 @@ X post tagging @flydotio: https://x.com/0xileri/status/2126341527215693874
 - [x] Public code URL verified accessible (anonymous fetch HTTP 200, 26 Nov 2026)
 - [x] Demo made (labelled REPLAY of real run 0c01993d) and uploaded: https://youtu.be/9Vf3LxhXozA
 - [x] Post on X tagging @flydotio: https://x.com/0xileri/status/2126341527215693874
-- [ ] Submit the official form (code link, demo link, description)
+- [x] Submit the official form (code, demo, X post, description; gallery link under "anything else"), 27 Nov 2026
 - [ ] Save submission confirmation

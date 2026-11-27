@@ -8,6 +8,21 @@ Can an agent learn to escape using nothing but its own last words?
 
 **Demo (60 s): https://youtu.be/9Vf3LxhXozA**. It is a labelled replay of autonomous run `0c01993d`, rendered from that run's logs (see [`video/`](video/)).
 
+## Try it
+
+A public, read-only archive of the real recorded runs. Every page is a labelled REPLAY, not a live agent, and visitors cannot start a life. The landing page replays the escape run:
+
+`https://<gallery-sprite>-<org-id>.sprites.app/?run=0c01993d&replay=1` (placeholder: the owner will replace this with the real Sprite URL after deploy)
+
+Run the same archive locally:
+
+```bash
+python scripts/import_runs.py --db .ashes/gallery.db --force
+python -m controller.app --archive --db .ashes/gallery.db --port 8080
+```
+
+Then open http://127.0.0.1:8080/?run=0c01993d&replay=1. The run picker also has the other recorded runs: one that used all 5 lives, one interrupted run, and the labelled scripted integration test. `scripts/provision_gallery.py` installs this archive on its own Sprite, separate from the agent's world, and never restores anything.
+
 > Status: see [BUILD_STATUS.md](BUILD_STATUS.md) for exactly what has been executed and verified.
 
 ## What actually happened (real runs, 26 Nov 2026)
